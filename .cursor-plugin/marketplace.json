@@ -1,0 +1,37 @@
+{
+  "name": "separe-skills",
+  "owner": {
+    "name": "Jan Horecny",
+    "url": "https://github.com/separecms/separe"
+  },
+  "metadata": {
+    "description": "Separe skills, commands and MCP server for coding agents.",
+    "version": "0.142.1"
+  },
+  "plugins": [
+    {
+      "name": "separe",
+      "source": "./",
+      "description": "Separe plugin: agent skills, slash commands and the MCP server of your Separe instance (the self-hosted headless CMS that works like Sanity).",
+      "version": "0.142.1",
+      "homepage": "https://github.com/separecms/separe-skills",
+      "repository": "https://github.com/separecms/separe-skills",
+      "license": "MIT",
+      "keywords": [
+        "separe",
+        "cms",
+        "headless-cms",
+        "sanity-alternative",
+        "groq",
+        "structured-content",
+        "mcp",
+        "agent-skills"
+      ],
+      "author": {
+        "name": "Jan Horecny",
+        "url": "https://github.com/separecms/separe"
+      },
+      "category": "cms"
+    }
+  ]
+}

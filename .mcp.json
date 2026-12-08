@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "separe": {
+      "type": "http",
+      "url": "${SEPARE_MCP_URL:-http://localhost:4400/mcp}"
+    }
+  }
+}

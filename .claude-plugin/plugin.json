@@ -1,0 +1,22 @@
+{
+  "name": "separe",
+  "version": "0.142.1",
+  "description": "Separe plugin: agent skills, slash commands and the MCP server of your Separe instance (the self-hosted headless CMS that works like Sanity).",
+  "author": {
+    "name": "Jan Horecny",
+    "url": "https://github.com/separecms/separe"
+  },
+  "homepage": "https://github.com/separecms/separe-skills",
+  "repository": "https://github.com/separecms/separe-skills",
+  "license": "MIT",
+  "keywords": [
+    "separe",
+    "cms",
+    "headless-cms",
+    "sanity-alternative",
+    "groq",
+    "structured-content",
+    "mcp",
+    "agent-skills"
+  ]
+}
