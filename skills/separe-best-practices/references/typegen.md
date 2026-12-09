@@ -4,7 +4,7 @@
 
 **Jump to:** [Workflow](#workflow) · [Mark queries](#mark-queries) · [Generate](#generate) · [Use the types](#use-the-types) · [What the scanner reads](#what-the-scanner-reads) · [How results are typed](#how-results-are-typed) · [Common mistakes](#common-mistakes)
 
-Docs: [TypeScript types](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/typescript.md).
+Docs: [TypeScript types](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/typescript.md).
 
 ## Workflow
 

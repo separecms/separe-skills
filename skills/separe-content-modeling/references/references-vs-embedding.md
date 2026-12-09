@@ -2,7 +2,7 @@
 
 Should content be linked to another document (a `reference`) or stored inside this one (an object)? The choice decides whether a change happens once or everywhere, what publishing checks, and how queries look.
 
-Guide: [Content modeling: references](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/content-modeling/fields.md#references). Keys: [Schema reference: reference](https://github.com/separecms/separe/blob/v0.142.1/docs/reference/schema/field-types.md#reference).
+Guide: [Content modeling: references](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/content-modeling/fields.md#references). Keys: [Schema reference: reference](https://github.com/separecms/separe/blob/v0.143.0/docs/reference/schema/field-types.md#reference).
 
 ## Trade-offs
 
@@ -50,9 +50,9 @@ defineField({ name: 'seo', type: 'seo' }),
 | A link that may disappear without blocking anything | `weak: true` |
 | Narrow the Studio picker | `options: { filter: 'isActive == true' }` (GROQ-lite) |
 | Terms that editors may create on the fly | `options: { allowCreate: true }` on a reference to a taxonomy |
-| The target shows the relation too (an author's posts) | `inverse: { name: 'posts', title: 'Posts' }` on the reference field: a computed field on the target, nothing stored twice ([Two-way relations](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/notion-style-pages/connected-pages.md#two-way-relations)) |
-| A count, total or date over the related documents (an author's post count, a project's open tasks) | a `rollup` field over the reference or inverse relation, never a stored copy that drifts ([Rollups and formulas](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/notion-style-pages/connected-pages.md#rollups-and-formulas)) |
-| A document named inside running text | a `mention` member in the rich text's `block` member, not a reference field ([Mentions](https://github.com/separecms/separe/blob/v0.142.1/docs/reference/schema/media-and-rich-text.md#mentions-and-internal-links)) |
+| The target shows the relation too (an author's posts) | `inverse: { name: 'posts', title: 'Posts' }` on the reference field: a computed field on the target, nothing stored twice ([Two-way relations](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/notion-style-pages/connected-pages.md#two-way-relations)) |
+| A count, total or date over the related documents (an author's post count, a project's open tasks) | a `rollup` field over the reference or inverse relation, never a stored copy that drifts ([Rollups and formulas](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/notion-style-pages/connected-pages.md#rollups-and-formulas)) |
+| A document named inside running text | a `mention` member in the rich text's `block` member, not a reference field ([Mentions](https://github.com/separecms/separe/blob/v0.143.0/docs/reference/schema/media-and-rich-text.md#mentions-and-internal-links)) |
 
 Strong references protect the website: publishing a post whose author is still a draft fails until both are published (publish them in one request), and a referenced person cannot be deleted. Use `weak: true` only for "nice to have" links, such as a mention of a product that may be discontinued.
 
@@ -78,13 +78,13 @@ For links in navigation or buttons use the `link` field type: it stores an inter
 ## People: authors, users and profiles
 
 - An **author** is content: a document with a name, a portrait and a bio the editors control. Guest writers have one too.
-- One author per document is a `reference`. Several authors, or credits for photos and editing, are a **byline**: `{ name: 'byline', type: 'byline', to: [{ type: 'author' }] }` stores `[{ person, role }]` in display order (roles `author`, `photos`, `editing`, `contributor`; the first author is the lead author). Write `["<id>", "<id>"]` for authors or `[{ "person": "<id>", "role": "photos" }]`. SEO, GEO, feeds and author pages read the byline, else the `author` reference; `options.byline` names the field when a type has several ([Authors and bylines](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/content-modeling/fields.md#authors-and-bylines)).
+- One author per document is a `reference`. Several authors, or credits for photos and editing, are a **byline**: `{ name: 'byline', type: 'byline', to: [{ type: 'author' }] }` stores `[{ person, role }]` in display order (roles `author`, `photos`, `editing`, `contributor`; the first author is the lead author). Write `["<id>", "<id>"]` for authors or `[{ "person": "<id>", "role": "photos" }]`. SEO, GEO, feeds and author pages read the byline, else the `author` reference; `options.byline` names the field when a type has several ([Authors and bylines](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/content-modeling/fields.md#authors-and-bylines)).
 - A **`user` field** points at a person who signs in to the Studio (an owner, a reviewer, an assignee).
 - To show what a person shares about themselves (bio, links, custom profile fields), add a `user` field to the author type and read `profile->` in GROQ. That needs the `profiles` module on the server; without it the value is `null`.
 - Do not copy profile data into documents, and never put an email address in a public field.
 - Fields every team member fills in about themselves belong in the profile type (an object type with `profile: true`, each field with an `audience`), not in the author type.
 
-Guide: [User profiles and author pages](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/profiles.md).
+Guide: [User profiles and author pages](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/profiles.md).
 
 ## Common mistakes
 

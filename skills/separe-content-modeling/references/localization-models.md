@@ -2,7 +2,7 @@
 
 Separe supports two translation models, chosen **per document type**, and a project can mix them. Choose before content exists: switching a type later means moving content.
 
-Guide: [Localization](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/localization.md). Keys: [Schema reference: localization](https://github.com/separecms/separe/blob/v0.142.1/docs/reference/schema/fields.md#localization).
+Guide: [Localization](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/localization.md). Keys: [Schema reference: localization](https://github.com/separecms/separe/blob/v0.143.0/docs/reference/schema/fields.md#localization).
 
 ## The two models
 
@@ -26,7 +26,7 @@ Guide: [Localization](https://github.com/separecms/separe/blob/v0.142.1/docs/gui
 | Is it a singleton (settings, home page)? | field-level (singletons cannot use document-level i18n) |
 | Is it a per-site singleton? | field-level |
 | Is it a taxonomy term? | built in: term titles and descriptions are localized fields |
-| Do markets need different content, not just translations? | document-level, or separate documents per site ([Multisite](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/multisite.md)) |
+| Do markets need different content, not just translations? | document-level, or separate documents per site ([Multisite](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/multisite.md)) |
 
 ## Field-level
 

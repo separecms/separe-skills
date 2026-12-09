@@ -3,14 +3,14 @@
 Agent skills for building websites and plugins on [Separe](https://github.com/separecms/separe), the self-hosted headless CMS that works like Sanity. They use the open [Agent Skills](https://agentskills.io) format, so Claude Code, Cursor, Codex and other coding agents can load them.
 
 > [!IMPORTANT]
-> **Do not edit this repository.** It is generated from [`skills/`](https://github.com/separecms/separe/tree/v0.142.1/skills) in [separecms/separe](https://github.com/separecms/separe) by `scripts/publish-skills.mjs` at every Separe release, and every change made here is overwritten. Open issues and pull requests in the main repository.
+> **Do not edit this repository.** It is generated from [`skills/`](https://github.com/separecms/separe/tree/v0.143.0/skills) in [separecms/separe](https://github.com/separecms/separe) by `scripts/publish-skills.mjs` at every Separe release, and every change made here is overwritten. Open issues and pull requests in the main repository.
 
 ## Install
 
 ```bash
 npx skills add separecms/separe-skills                              # pick skills and agents interactively
 npx skills add separecms/separe-skills --skill separe-best-practices # one skill
-npx skills add separecms/separe-skills@v0.142.1                     # pinned to a Separe version
+npx skills add separecms/separe-skills@v0.143.0                     # pinned to a Separe version
 ```
 
 In a repository that already depends on the `separe` package, the CLI installs the same skills without network access, matching the installed version:
@@ -45,13 +45,13 @@ Agents connected to a Separe server over MCP (editing content, administration, t
 
 ## Version compatibility
 
-Tags follow Separe: `v0.142.1` here is generated from Separe `v0.142.1`. This version of the skills targets the `separe` package `>=0.90.0 <0.143.0`; each `SKILL.md` states its own range in `metadata.separe-version`, and its documentation links point at the docs of the same version. Install the tag that matches your `separe` version (`npx separe skills install --from github` does that for you). `skills.json` lists the skills with their ranges for tools.
+Tags follow Separe: `v0.143.0` here is generated from Separe `v0.143.0`. This version of the skills targets the `separe` package `>=0.90.0 <0.144.0`; each `SKILL.md` states its own range in `metadata.separe-version`, and its documentation links point at the docs of the same version. Install the tag that matches your `separe` version (`npx separe skills install --from github` does that for you). `skills.json` lists the skills with their ranges for tools.
 
 ## Links
 
 - [Separe](https://github.com/separecms/separe): the server, Studio, SDK, CLI, first-party plugins and the server skills.
-- [Ecosystem](https://github.com/separecms/separe/blob/v0.142.1/docs/getting-started/ecosystem.md): which repository, package, skill and agent surface to use.
-- [Connect an agent](https://github.com/separecms/separe/blob/v0.142.1/docs/getting-started/connect-an-agent.md): MCP and the skills.
+- [Ecosystem](https://github.com/separecms/separe/blob/v0.143.0/docs/getting-started/ecosystem.md): which repository, package, skill and agent surface to use.
+- [Connect an agent](https://github.com/separecms/separe/blob/v0.143.0/docs/getting-started/connect-an-agent.md): MCP and the skills.
 
 ## Support and contact
 

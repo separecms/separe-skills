@@ -1,6 +1,6 @@
 # React Router and Remix with Separe
 
-Separe has no React Router or Remix package. React Router's framework mode (the successor of Remix) loads data in server `loader` and `action` functions that take a Web `Request` and may return a `Response`, so the framework-neutral entry points (`separe`, `separe/live`, `separe/preview`, `separe/webhooks`, `separe/visual-editing`) work unchanged. There is no React Router example in the Separe repository: the shared modules are the ones in [Connect any frontend](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/frontend-integration.md#the-data-module) (the data module and the render module), and the route files follow React Router 8's documented APIs. Long-form guide: [React Router and Remix](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/frameworks/react-router.md).
+Separe has no React Router or Remix package. React Router's framework mode (the successor of Remix) loads data in server `loader` and `action` functions that take a Web `Request` and may return a `Response`, so the framework-neutral entry points (`separe`, `separe/live`, `separe/preview`, `separe/webhooks`, `separe/visual-editing`) work unchanged. There is no React Router example in the Separe repository: the shared modules are the ones in [Connect any frontend](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frontend-integration.md#the-data-module) (the data module and the render module), and the route files follow React Router 8's documented APIs. Long-form guide: [React Router and Remix](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frameworks/react-router.md).
 
 Jump to:
 
@@ -34,7 +34,7 @@ Never prefix them with `VITE_`: those are bundled into client code.
 
 ## The data module
 
-Save [the render module](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/frontend-integration.md#the-render-module) (images and Portable Text) as `app/lib/render.ts`, and save the generic data module from [Connect any frontend: the data module](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/frontend-integration.md#the-data-module) as `app/lib/separe.server.ts`. It reads `process.env` and exports `client`, `cache`, `cacheTag`, `load(query, params, { draft, tags })`, `imageAttrs` and `studioUrl`.
+Save [the render module](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frontend-integration.md#the-render-module) (images and Portable Text) as `app/lib/render.ts`, and save the generic data module from [Connect any frontend: the data module](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frontend-integration.md#the-data-module) as `app/lib/separe.server.ts`. It reads `process.env` and exports `client`, `cache`, `cacheTag`, `load(query, params, { draft, tags })`, `imageAttrs` and `studioUrl`.
 
 The `.server.ts` suffix is the safety net: React Router refuses to bundle `.server` modules into client code, so a mistaken import fails the build instead of leaking the token.
 

@@ -1,6 +1,6 @@
 # SvelteKit with Separe
 
-Separe has no SvelteKit package (no `@sanity/svelte-loader` counterpart). A SvelteKit site reads Separe in server `load` functions with the framework-neutral entry points: `separe`, `separe/live`, `separe/preview`, `separe/webhooks` and `separe/visual-editing`. The read token stays in server-only modules and pages hydrate with plain data. The long-form guide, [SvelteKit](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/frameworks/sveltekit.md), has every file of a complete site (SvelteKit 3, `@sveltejs/adapter-node`).
+Separe has no SvelteKit package (no `@sanity/svelte-loader` counterpart). A SvelteKit site reads Separe in server `load` functions with the framework-neutral entry points: `separe`, `separe/live`, `separe/preview`, `separe/webhooks` and `separe/visual-editing`. The read token stays in server-only modules and pages hydrate with plain data. The long-form guide, [SvelteKit](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frameworks/sveltekit.md), has every file of a complete site (SvelteKit 3, `@sveltejs/adapter-node`).
 
 Jump to:
 
@@ -53,11 +53,11 @@ export default defineConfig(({ mode }) => {
 })
 ```
 
-Declare the variables in `src/env.ts` with `defineEnvVars` and import them from `$app/env/private`, which SvelteKit never lets into browser code (see `src/env.ts` in the [SvelteKit guide](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/frameworks/sveltekit.md#setup)). Never use `PUBLIC_` or `VITE_` prefixes for Separe values. The read token (viewer role), preview secret and webhook secret come from a person in the Studio.
+Declare the variables in `src/env.ts` with `defineEnvVars` and import them from `$app/env/private`, which SvelteKit never lets into browser code (see `src/env.ts` in the [SvelteKit guide](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frameworks/sveltekit.md#setup)). Never use `PUBLIC_` or `VITE_` prefixes for Separe values. The read token (viewer role), preview secret and webhook secret come from a person in the Studio.
 
 ## The data module
 
-Take the modules from the [SvelteKit guide](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/frameworks/sveltekit.md#the-data-module): `src/lib/server/separe.ts` (client, cache, `load()`), `src/lib/queries.ts`, `src/lib/components/SepareImage.svelte`, `src/app.d.ts` and `src/hooks.server.ts`. Save [the render module](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/frontend-integration.md#the-render-module) as `src/lib/render.ts`. The data module is the generic one from [Connect any frontend: the data module](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/frontend-integration.md#the-data-module) with one different import:
+Take the modules from the [SvelteKit guide](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frameworks/sveltekit.md#the-data-module): `src/lib/server/separe.ts` (client, cache, `load()`), `src/lib/queries.ts`, `src/lib/components/SepareImage.svelte`, `src/app.d.ts` and `src/hooks.server.ts`. Save [the render module](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frontend-integration.md#the-render-module) as `src/lib/render.ts`. The data module is the generic one from [Connect any frontend: the data module](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frontend-integration.md#the-data-module) with one different import:
 
 ```ts
 // src/lib/server/separe.ts (top)
@@ -204,7 +204,7 @@ export const firewallHandle: Handle = async ({ event, resolve }) => {
 }
 ```
 
-Changing the rules is a server task (an admin in the Studio, or the `separe-admin` skill). Prerendered pages are not protected: they are files on the host. See [Firewall: other frameworks](https://github.com/separecms/separe/blob/v0.142.1/docs/self-hosting/firewall.md#other-frameworks).
+Changing the rules is a server task (an admin in the Studio, or the `separe-admin` skill). Prerendered pages are not protected: they are files on the host. See [Firewall: other frameworks](https://github.com/separecms/separe/blob/v0.143.0/docs/self-hosting/firewall.md#other-frameworks).
 
 ## Common mistakes
 
@@ -238,4 +238,4 @@ csrf: { trustedOrigins: [new URL(env.SEPARE_URL).origin] }
 - [ ] `csrf.trustedOrigins` holds the production CMS origin at build time.
 - [ ] `hooks.server.ts` marks draft responses `private, no-store`.
 - [ ] The webhook's test delivery returns 200; the preview check answers `ok`.
-- [ ] Behind a proxy, adapter-node's `PROTOCOL_HEADER` and `HOST_HEADER` are set, so draft cookies get the `Secure` flag ([deployment notes](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/frameworks/sveltekit.md#deployment-notes)).
+- [ ] Behind a proxy, adapter-node's `PROTOCOL_HEADER` and `HOST_HEADER` are set, so draft cookies get the `Secure` flag ([deployment notes](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frameworks/sveltekit.md#deployment-notes)).

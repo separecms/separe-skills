@@ -2,7 +2,7 @@
 
 Define a shape once and use it in many places, without turning the model into an abstraction nobody can edit.
 
-Guide: [Content modeling: reusing fields](https://github.com/separecms/separe/blob/v0.142.1/docs/guides/content-modeling/fields.md#reusing-fields).
+Guide: [Content modeling: reusing fields](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/content-modeling/fields.md#reusing-fields).
 
 ## The reuse spectrum
 
@@ -47,7 +47,7 @@ defineType({ name: 'post', type: 'document',
 })
 ```
 
-A `post` holds `title`, `metaTitle` and `metaDescription`; queries read `metaTitle`. The schema keeps one definition: a change to `seoFields` reaches every type that includes it, and people see the include in the Studio's builder. A field name may come from one place only (the type or one group). Rules: [Schema: include](https://github.com/separecms/separe/blob/v0.142.1/docs/reference/schema/types.md#include).
+A `post` holds `title`, `metaTitle` and `metaDescription`; queries read `metaTitle`. The schema keeps one definition: a change to `seoFields` reaches every type that includes it, and people see the include in the Studio's builder. A field name may come from one place only (the type or one group). Rules: [Schema: include](https://github.com/separecms/separe/blob/v0.143.0/docs/reference/schema/types.md#include).
 
 ## Shared fields array (flat, code only)
 
