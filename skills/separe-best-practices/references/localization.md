@@ -4,7 +4,7 @@ The website side of localization: reading translated content, letting the CMS ow
 
 **Jump to:** [Know the model](#know-the-model) · [Query per language](#query-per-language) · [CMS-owned URLs](#cms-owned-urls) · [Next.js routing](#nextjs-routing) · [Other frameworks](#other-frameworks) · [hreflang and sitemaps](#hreflang-and-sitemaps) · [UI strings](#ui-strings-the-dictionary) · [Several sites](#several-sites) · [Common mistakes](#common-mistakes)
 
-Docs: [Localization](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/localization.md), [URLs and routing](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/urls-and-routing.md), [Multisite](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/multisite.md).
+Docs: [Localization](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/localization.md), [URLs and routing](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/urls-and-routing.md), [Multisite](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/multisite.md).
 
 ## Know the model
 
@@ -59,7 +59,7 @@ Never build URLs by hand: permalink patterns, translated path bases and redirect
 
 ## Next.js routing
 
-`separe/next` covers `app/[lang]/[[...path]]` ([URLs and routing: Next.js](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/urls-and-routing.md#9-nextjs)):
+`separe/next` covers `app/[lang]/[[...path]]` ([URLs and routing: Next.js](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/urls-and-routing.md#9-nextjs)):
 
 ```ts
 // proxy.ts (Next 16; middleware.ts on Next 15)
@@ -102,18 +102,18 @@ Menu labels, buttons and "{count} items" live in the project's dictionary, not i
 |---|---|
 | Next.js | `const { t } = await getDictionary(lang)` (from `defineLive`) |
 | Any JavaScript | `createTranslator(await client.dictionary(lang).then((d) => d.messages))`, or `formatMessage` from `separe` |
-| Other languages | `GET` the dictionary over HTTP ([HTTP API](https://github.com/separecms/separe/blob/v0.143.0/docs/reference/http-api.md)) |
+| Other languages | `GET` the dictionary over HTTP ([HTTP API](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/http-api.md)) |
 
 Write new strings with a key, params and a fallback: `t('cart.items', { count }, '{count} items')`. Register missing keys without editing the CMS by hand:
 
-- **In development**: `createMissingKeyReporter({ enabled, client, token })` (from `separe/next` for Next.js, or from `separe`), with a token that holds only `dictionary:register` (`SEPARE_DICTIONARY_TOKEN`). Never in production settings ([Auto-register strings](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/localization.md#auto-register-strings-from-your-frontend)).
+- **In development**: `createMissingKeyReporter({ enabled, client, token })` (from `separe/next` for Next.js, or from `separe`), with a token that holds only `dictionary:register` (`SEPARE_DICTIONARY_TOKEN`). Never in production settings ([Auto-register strings](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/localization.md#auto-register-strings-from-your-frontend)).
 - **Over the code**: the server CLI scans `t('key', params, 'Fallback')` calls: `npx -p @separecms/server separe-server i18n extract src --dry-run`, then without `--dry-run`. It also lists unused keys (never delete them without asking).
 
 New keys appear in the Studio under **Translations › Dictionary › New** for editors to translate.
 
 ## Several sites
 
-One project can serve several sites (**Settings › Websites**): documents carry `_sites`, so filter with `$site in _sites` and map the request host to a site id. Per-site languages and URLs come with the routing snapshot ([Multisite](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/multisite.md)).
+One project can serve several sites (**Settings › Websites**): documents carry `_sites`, so filter with `$site in _sites` and map the request host to a site id. Per-site languages and URLs come with the routing snapshot ([Multisite](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/multisite.md)).
 
 ## Common mistakes
 

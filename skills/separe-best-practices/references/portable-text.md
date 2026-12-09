@@ -4,7 +4,7 @@ Rich text in Separe is standard [Portable Text](https://portabletext.org): an ar
 
 **Jump to:** [Model it](#model-it) · [Query it](#query-it) · [Pick a renderer](#pick-a-renderer) · [React](#react) · [HTML on the server](#html-on-the-server) · [Plain text](#plain-text) · [Writing rich text from code](#writing-rich-text-from-code) · [Common mistakes](#common-mistakes)
 
-Docs: [Content modeling: rich text](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/content-modeling/rich-text.md#rich-text-with-portable-text), [Connect any frontend: Portable Text](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frontend-integration.md#portable-text), [SDK: Portable Text](https://github.com/separecms/separe/blob/v0.143.0/docs/reference/sdk/media-and-rich-text.md#portable-text).
+Docs: [Content modeling: rich text](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/content-modeling/rich-text.md#rich-text-with-portable-text), [Connect any frontend: Portable Text](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/frontend-integration.md#portable-text), [SDK: Portable Text](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/sdk/media-and-rich-text.md#portable-text).
 
 ## Model it
 
@@ -53,7 +53,7 @@ of: [
 ]
 ```
 
-To-do items are a list kind of text blocks: `{ _type: 'block', listItem: 'todo', level: 1, checked: true, children }`, on by default (a block member's `options.lists` without `todo` turns them off). A toggle heading is a heading with `toggle: true`: it folds the blocks after it up to the next heading of its level or higher (Markdown: `<details><summary><h2>Title</h2></summary>`). FAQs stay ordinary object types. A schema object type of your own named `gallery`, `code`, `table`, `callout`, `divider` or `toggle` wins over the built-in type. Query gallery alt text like any image: `body[]{..., _type == "gallery" => { "images": images[]{..., "alt": separe::imageAlt(@, $lang)} }}`. `code` is also a field type of its own, with `options.languages` (the picker list), `options.language` (the default) and `withFilename`. Typegen gives `SepareGallery`, `SepareCode` (`SepareCode<"typescript" | "sh">` with a language list), `SepareTable` and `SepareVideo`. Write a `video` block like the video field (an uploaded file asset reference), or `{ "_type": "video", "url": "https://…" }` where the schema shows `video(+youtube|…)`. Render with `<Code>` and `<Video>` from `separe/react` (`components={{ types: { code: Code, video: Video } }}`), or `htmlSerializers` from `separe/portable-text-blocks`. Details: [Article blocks](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/content-modeling/rich-text.md#article-blocks).
+To-do items are a list kind of text blocks: `{ _type: 'block', listItem: 'todo', level: 1, checked: true, children }`, on by default (a block member's `options.lists` without `todo` turns them off). A toggle heading is a heading with `toggle: true`: it folds the blocks after it up to the next heading of its level or higher (Markdown: `<details><summary><h2>Title</h2></summary>`). FAQs stay ordinary object types. A schema object type of your own named `gallery`, `code`, `table`, `callout`, `divider` or `toggle` wins over the built-in type. Query gallery alt text like any image: `body[]{..., _type == "gallery" => { "images": images[]{..., "alt": separe::imageAlt(@, $lang)} }}`. `code` is also a field type of its own, with `options.languages` (the picker list), `options.language` (the default) and `withFilename`. Typegen gives `SepareGallery`, `SepareCode` (`SepareCode<"typescript" | "sh">` with a language list), `SepareTable` and `SepareVideo`. Write a `video` block like the video field (an uploaded file asset reference), or `{ "_type": "video", "url": "https://…" }` where the schema shows `video(+youtube|…)`. Render with `<Code>` and `<Video>` from `separe/react` (`components={{ types: { code: Code, video: Video } }}`), or `htmlSerializers` from `separe/portable-text-blocks`. Details: [Article blocks](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/content-modeling/rich-text.md#article-blocks).
 
 ## Query it
 
@@ -82,7 +82,7 @@ A block member with `of: [{ type: 'mention', to }]` lets the text mention docume
 - A target the reader may not see gives `null`: render nothing for such a mention and plain text for such a link. Never store or hard-code the title.
 - `toHTML` and `toMarkdown` render the projected shapes. With `@portabletext/react`, add `types.mention` and read `value.kind === 'internal'` in `marks.link`.
 - `block` on a mention or a link is the `_key` of one block of the target: use it as the URL's anchor and give headings their `_key` as `id`.
-- Guide: [Mentions and links to documents](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frontend-integration.md#mentions-and-links-to-documents).
+- Guide: [Mentions and links to documents](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/frontend-integration.md#mentions-and-links-to-documents).
 
 ## Pick a renderer
 
@@ -114,7 +114,7 @@ const components: PortableTextComponents = {
 export const Body = ({ value }) => <PortableText value={value} components={components} />
 ```
 
-Every custom member needs a renderer; unknown types are skipped (with a console warning in development). The article blocks need one too: in React a small component each; elsewhere `htmlSerializers` and `markdownSerializers` from `separe/portable-text-blocks` (bind image URLs with `withOptions(htmlSerializers, { image: client })`) plug into `toHTML`'s `components.types` and `toMarkdown`'s `types` ([SDK: Article blocks](https://github.com/separecms/separe/blob/v0.143.0/docs/reference/sdk/media-and-rich-text.md#article-blocks)). Render `code` as escaped text (highlight it yourself if you want): in React, `<Code>` from `separe/react` renders a `code` field or block with its filename and highlighted lines (`components={{ types: { code: Code } }}`, [SDK: Code blocks in React](https://github.com/separecms/separe/blob/v0.143.0/docs/reference/sdk/media-and-rich-text.md#code-blocks-in-react)). Never insert an embed's `html` unsandboxed.
+Every custom member needs a renderer; unknown types are skipped (with a console warning in development). The article blocks need one too: in React a small component each; elsewhere `htmlSerializers` and `markdownSerializers` from `separe/portable-text-blocks` (bind image URLs with `withOptions(htmlSerializers, { image: client })`) plug into `toHTML`'s `components.types` and `toMarkdown`'s `types` ([SDK: Article blocks](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/sdk/media-and-rich-text.md#article-blocks)). Render `code` as escaped text (highlight it yourself if you want): in React, `<Code>` from `separe/react` renders a `code` field or block with its filename and highlighted lines (`components={{ types: { code: Code } }}`, [SDK: Code blocks in React](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/sdk/media-and-rich-text.md#code-blocks-in-react)). Never insert an embed's `html` unsandboxed.
 
 ## HTML on the server
 
@@ -130,7 +130,7 @@ const html = toHTML(post.body, {
 })
 ```
 
-`toHTML` escapes text and neutralizes unsafe link protocols. Custom renderers return HTML strings and **must escape their own output** with `escapeHTML`; `children` is already-rendered HTML. A complete set of renderers for images and the demo's custom blocks: [the render module](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frontend-integration.md#the-render-module).
+`toHTML` escapes text and neutralizes unsafe link protocols. Custom renderers return HTML strings and **must escape their own output** with `escapeHTML`; `children` is already-rendered HTML. A complete set of renderers for images and the demo's custom blocks: [the render module](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/frontend-integration.md#the-render-module).
 
 Incorrect: unescaped content in a custom renderer.
 
@@ -150,7 +150,7 @@ For meta descriptions, excerpts, search indexes and reading time: `toPlainText(p
 
 ## Writing rich text from code
 
-Scripts and agents may send **Markdown** as the value of a Portable Text field; the server converts it to blocks with spans and marks ([Input normalization](https://github.com/separecms/separe/blob/v0.143.0/docs/reference/mutations-and-actions.md#input-normalization)):
+Scripts and agents may send **Markdown** as the value of a Portable Text field; the server converts it to blocks with spans and marks ([Input normalization](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/mutations-and-actions.md#input-normalization)):
 
 ```ts
 await client.create({ _id: 'drafts.welcome', _type: 'post', title: 'Welcome', body: '## Hello\n\nSome **bold** text and a [link](https://example.com).' })

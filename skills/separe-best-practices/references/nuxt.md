@@ -1,6 +1,6 @@
 # Nuxt with Separe
 
-Separe has no Nuxt module (no `@nuxtjs/sanity` counterpart). In Nuxt, Separe is called from Nitro server routes with the framework-neutral entry points (`separe`, `separe/live`, `separe/preview`, `separe/webhooks`, `separe/visual-editing`), and pages read those routes with `useFetch`. The long-form guide, [Nuxt](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frameworks/nuxt.md), has every file of a complete site (Nuxt 4).
+Separe has no Nuxt module (no `@nuxtjs/sanity` counterpart). In Nuxt, Separe is called from Nitro server routes with the framework-neutral entry points (`separe`, `separe/live`, `separe/preview`, `separe/webhooks`, `separe/visual-editing`), and pages read those routes with `useFetch`. The long-form guide, [Nuxt](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/frameworks/nuxt.md), has every file of a complete site (Nuxt 4).
 
 Jump to:
 
@@ -66,7 +66,7 @@ Nothing Separe-related goes under `runtimeConfig.public`, which reaches the brow
 
 ## The data module
 
-Save [the render module](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frontend-integration.md#the-render-module) as `server/lib/render.ts` (images and Portable Text), and take the data module from the [Nuxt guide](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frameworks/nuxt.md#the-data-module). It is the generic module from [Connect any frontend: the data module](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frontend-integration.md#the-data-module), except that runtime config exists only while the server runs, so the client is created on first use:
+Save [the render module](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/frontend-integration.md#the-render-module) as `server/lib/render.ts` (images and Portable Text), and take the data module from the [Nuxt guide](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/frameworks/nuxt.md#the-data-module). It is the generic module from [Connect any frontend: the data module](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/frontend-integration.md#the-data-module), except that runtime config exists only while the server runs, so the client is created on first use:
 
 ```ts
 // server/lib/separe.ts (the essentials)
@@ -202,7 +202,7 @@ Server: `startLive({ client: separe(), revalidate: (tags) => cache.invalidate(ta
 
 ## Images, Portable Text and types
 
-- Images: API routes return `imageAttrs()` output with the editor's crop and hotspot; `SepareImage.vue` from the [Nuxt guide](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frameworks/nuxt.md#images) binds it to `<img>`. With `@nuxt/image`, write a custom provider that maps `width` to Separe's `w` the way `separeImageLoader` does. See [images](images.md).
+- Images: API routes return `imageAttrs()` output with the editor's crop and hotspot; `SepareImage.vue` from the [Nuxt guide](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/frameworks/nuxt.md#images) binds it to `<img>`. With `@nuxt/image`, write a custom provider that maps `width` to Separe's `w` the way `separeImageLoader` does. See [images](images.md).
 - Portable Text: return HTML from `toHTML` and output it with `v-html`, or return the raw `body` and render with `@portabletext/vue`. See [portable-text](portable-text.md).
 - Types: `npx separe typegen --queries 'server/lib/**/*.ts' --out server/lib/separe.types.ts`; the data module imports the generated file, and `useFetch` infers each API route's return type. See [typegen](typegen.md).
 
@@ -226,7 +226,7 @@ export default defineEventHandler(async (event) => {
 
 Keep `xForwardedFor: true` only behind a proxy that sets the header (Vercel, Netlify, nginx).
 
-Changing the rules is a server task (an admin in the Studio, or the `separe-admin` skill). Prerendered pages are not protected: they are files on the host. See [Firewall: other frameworks](https://github.com/separecms/separe/blob/v0.143.0/docs/self-hosting/firewall.md#other-frameworks).
+Changing the rules is a server task (an admin in the Studio, or the `separe-admin` skill). Prerendered pages are not protected: they are files on the host. See [Firewall: other frameworks](https://github.com/separecms/separe/blob/v0.144.0/docs/self-hosting/firewall.md#other-frameworks).
 
 ## Common mistakes
 
@@ -258,4 +258,4 @@ const hook = await readWebhook(toWebRequest(event), { secret: webhookSecret, pro
 - [ ] All Separe values in private `runtimeConfig.separe`, set from `NUXT_SEPARE_*` at runtime.
 - [ ] Server middleware marks draft responses `private, no-store`; `routeRules` page caches are purged from the webhook route and skipped in draft mode.
 - [ ] The webhook's test delivery returns 200; the preview check answers `ok`.
-- [ ] On serverless or edge presets, the platform's cache replaces the in-process cache ([deployment notes](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frameworks/nuxt.md#deployment-notes)).
+- [ ] On serverless or edge presets, the platform's cache replaces the in-process cache ([deployment notes](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/frameworks/nuxt.md#deployment-notes)).

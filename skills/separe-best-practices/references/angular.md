@@ -1,6 +1,6 @@
 # Angular with Separe
 
-Separe has no Angular package. Angular with server-side rendering (`@angular/ssr`) runs an Express server next to the app, and that is where Separe belongs: Express routes do the Separe work (queries with the server-side token, the webhook, draft mode) with the framework-neutral entry points, and components read those routes with `HttpClient`. There is no Angular example in the Separe repository: the shared modules are the ones in [Connect any frontend](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frontend-integration.md#the-data-module) (the data module and the render module), and the Angular files follow Angular 22's documented APIs. Long-form guide: [Angular](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frameworks/angular.md).
+Separe has no Angular package. Angular with server-side rendering (`@angular/ssr`) runs an Express server next to the app, and that is where Separe belongs: Express routes do the Separe work (queries with the server-side token, the webhook, draft mode) with the framework-neutral entry points, and components read those routes with `HttpClient`. There is no Angular example in the Separe repository: the shared modules are the ones in [Connect any frontend](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/frontend-integration.md#the-data-module) (the data module and the render module), and the Angular files follow Angular 22's documented APIs. Long-form guide: [Angular](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/frameworks/angular.md).
 
 Jump to:
 
@@ -40,7 +40,7 @@ Separe variables (`SEPARE_URL`, `SEPARE_PROJECT_ID`, `SEPARE_DATASET`, `SEPARE_R
 
 ## The data module
 
-Save [the render module](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frontend-integration.md#the-render-module) as `src/server/render.ts` and your queries next to it, and save the generic data module from [Connect any frontend: the data module](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frontend-integration.md#the-data-module) as `src/server/separe.ts` (use `env['SEPARE_URL']` when `noPropertyAccessFromIndexSignature` is on). Only `server.ts` imports these modules, never a component.
+Save [the render module](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/frontend-integration.md#the-render-module) as `src/server/render.ts` and your queries next to it, and save the generic data module from [Connect any frontend: the data module](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/frontend-integration.md#the-data-module) as `src/server/separe.ts` (use `env['SEPARE_URL']` when `noPropertyAccessFromIndexSignature` is on). Only `server.ts` imports these modules, never a component.
 
 ## Express routes
 
@@ -185,4 +185,4 @@ provideHttpClient(withFetch(), withInterceptors([forwardCookies]))
 - [ ] Content routes use `RenderMode.Server`; draft responses are `private, no-store`.
 - [ ] Cookies are forwarded to `/api/` during server rendering.
 - [ ] The webhook's test delivery returns 200; the preview check answers `ok`.
-- [ ] On serverless platforms, the platform's cache is purged from the webhook route ([deployment notes](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/frameworks/angular.md#deployment-notes)).
+- [ ] On serverless platforms, the platform's cache is purged from the webhook route ([deployment notes](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/frameworks/angular.md#deployment-notes)).

@@ -2,7 +2,7 @@
 
 A page builder is an `array` whose members are named object types: editors stack sections (hero, features, call to action) in any order, pick a layout variant, and hide or schedule sections. It is Sanity's array-of-objects pattern, with a section picker, variants, presets and visibility added by the Studio.
 
-Guide: [Page builder](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/page-builder.md). Rendering it in a site: the client skill `separe-best-practices` (its `nextjs` or framework reference).
+Guide: [Page builder](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/page-builder.md). Rendering it in a site: the client skill `separe-best-practices` (its `nextjs` or framework reference).
 
 ## When to use one
 
@@ -63,7 +63,7 @@ A variant is an ordinary `string` field named `variant` with `options.list` (ite
 
 - `preview: { image, description, category }` on a member shows a thumbnail, a line of text and a tab in the section picker. Without an image the Studio draws a wireframe.
 - `presets: [{ title, value, description? }]` offers pre-filled starting points. `value` uses the stored shape and never sets `_type` or `_key`.
-- A reusable section is a named object type listed in several page builders (`defineArrayMember({ type: 'pricingTable' })`). Put its `preview.image`, `preview.description`, `preview.category` and `presets` on the type itself: every member that lists it inherits them, and a member can still override them. A plugin's sections work this way ([Custom blocks and sections](https://github.com/separecms/separe/blob/v0.143.0/docs/extending/custom-blocks-and-sections.md)).
+- A reusable section is a named object type listed in several page builders (`defineArrayMember({ type: 'pricingTable' })`). Put its `preview.image`, `preview.description`, `preview.category` and `presets` on the type itself: every member that lists it inherits them, and a member can still override them. A plugin's sections work this way ([Custom blocks and sections](https://github.com/separecms/separe/blob/v0.144.0/docs/extending/custom-blocks-and-sections.md)).
 
 ## Hidden and scheduled sections
 

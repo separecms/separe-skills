@@ -14,7 +14,7 @@ Set up a website, app or plugin repository against a Separe server: install the 
 | Credentials | Your own login (`npx separe login`) on your machine, or tokens a person creates in the Studio under **Settings › API › Tokens**. |
 | Node.js | 24 or newer for the CLI. The SDK itself runs in any JavaScript runtime. |
 
-No server yet? Setting one up is a server task (`npm create separe` in an empty folder, [Quick start](https://github.com/separecms/separe/blob/v0.143.0/docs/getting-started/quick-start.md#1-run-separe)); the website never installs `@separecms/server`. Like `sanity init`, it asks for a starter schema: `--template clean` (the default: a `siteSettings` singleton with the site name and `seo: seoSite`, the SEO plugin's site defaults) or `--template blog` (also `post`, `page`, `author` and `category`, with `seo` on posts and pages). It writes the schema to `separe.config.ts` in the server folder and, with `--project`, deploys it to the new project. There are no other templates or site kinds: model the rest in code.
+No server yet? Setting one up is a server task (`npm create separe` in an empty folder, [Quick start](https://github.com/separecms/separe/blob/v0.144.0/docs/getting-started/quick-start.md#1-run-separe)); the website never installs `@separecms/server`. Like `sanity init`, it asks for a starter schema: `--template clean` (the default: a `siteSettings` singleton with the site name and `seo: seoSite`, the SEO plugin's site defaults) or `--template blog` (also `post`, `page`, `author` and `category`, with `seo` on posts and pages). It writes the schema to `separe.config.ts` in the server folder and, with `--project`, deploys it to the new project. There are no other templates or site kinds: model the rest in code.
 
 ## Install
 
@@ -22,11 +22,11 @@ No server yet? Setting one up is a server task (`npm create separe` in an empty 
 npm install separe
 ```
 
-`separe` is the client: every SDK entry point and the `separe` CLI, plain JavaScript with TypeScript types and no runtime dependencies, so no framework needs `transpilePackages`. It is MIT and holds no server code; the engine (GROQ evaluation, schema validation, the type generator) is in `@separecms/server` under the AGPL ([License](https://github.com/separecms/separe/blob/v0.143.0/docs/getting-started/license.md)). In a plugin repository install it as a dev dependency (`npm install --save-dev separe`).
+`separe` is the client: every SDK entry point and the `separe` CLI, plain JavaScript with TypeScript types and no runtime dependencies, so no framework needs `transpilePackages`. It is MIT and holds no server code; the engine (GROQ evaluation, schema validation, the type generator) is in `@separecms/server` under the AGPL ([License](https://github.com/separecms/separe/blob/v0.144.0/docs/getting-started/license.md)). In a plugin repository install it as a dev dependency (`npm install --save-dev separe`).
 
-> Before the packages are on npm, the user builds them in a checkout of the Separe repository (`node scripts/pack.mjs`) and installs the tarball: `npm install /path/to/separe/dist/separe-<version>.tgz` ([Ecosystem: npm packages](https://github.com/separecms/separe/blob/v0.143.0/docs/getting-started/ecosystem.md#npm-packages)).
+> Before the packages are on npm, the user builds them in a checkout of the Separe repository (`node scripts/pack.mjs`) and installs the tarball: `npm install /path/to/separe/dist/separe-<version>.tgz` ([Ecosystem: npm packages](https://github.com/separecms/separe/blob/v0.144.0/docs/getting-started/ecosystem.md#npm-packages)).
 
-Pin the version to the server's minor (`"separe": "~0.21.0"` for a 0.21 server). To upgrade Separe, read the [upgrade guide](https://github.com/separecms/separe/blob/v0.143.0/docs/self-hosting/deployment.md#upgrading).
+Pin the version to the server's minor (`"separe": "~0.21.0"` for a 0.21 server). To upgrade Separe, read the [upgrade guide](https://github.com/separecms/separe/blob/v0.144.0/docs/self-hosting/deployment.md#upgrading).
 
 ## Connect the CLI
 
@@ -125,7 +125,7 @@ export const client = createClient({
 })
 ```
 
-When the server has project hosts (`separe doctor` shows a **Project host** line, the Studio shows it under Settings › API › API address), the client may use them like `@sanity/client`: `apiHost: 'https://api.example.com'` (the base domain) and `useProjectHostname: true` send requests to `https://<projectId>.api.example.com/v…`. Keep `SEPARE_URL` as the site address: the `separe` CLI, MCP and the Studio stay there ([Project hosts](https://github.com/separecms/separe/blob/v0.143.0/docs/self-hosting/project-hosts.md)).
+When the server has project hosts (`separe doctor` shows a **Project host** line, the Studio shows it under Settings › API › API address), the client may use them like `@sanity/client`: `apiHost: 'https://api.example.com'` (the base domain) and `useProjectHostname: true` send requests to `https://<projectId>.api.example.com/v…`. Keep `SEPARE_URL` as the site address: the `separe` CLI, MCP and the Studio stay there ([Project hosts](https://github.com/separecms/separe/blob/v0.144.0/docs/self-hosting/project-hosts.md)).
 
 Then a typed query ([typegen](typegen.md)):
 
@@ -154,7 +154,7 @@ npx separe documents publish launch --dry-run                         # publish 
 - `--json` prints the server's answer (`results` names every written id); an error prints `{ "error": { "code", "message", "hint" } }`, and the `hint` is the next step.
 - An invalid draft is saved and its problems are listed; `--strict` refuses it. `publish` refuses invalid drafts with `422 validation_failed`.
 
-Every flag: [CLI reference: documents](https://github.com/separecms/separe/blob/v0.143.0/docs/reference/cli/content.md#writing-documents), [media](https://github.com/separecms/separe/blob/v0.143.0/docs/reference/cli/content.md#media).
+Every flag: [CLI reference: documents](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/cli/content.md#writing-documents), [media](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/cli/content.md#media).
 
 ## Agent skills
 

@@ -2,7 +2,7 @@
 
 A content model describes what the content **is**. The website decides how it looks. When the two are mixed, every redesign becomes a content migration, a second channel (an app, a newsletter, an agent reading `llms.txt`) gets layout noise instead of meaning, and editors make visual decisions the design system should make.
 
-Guide: [Content modeling: design principles](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/content-modeling.md#design-principles).
+Guide: [Content modeling: design principles](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/content-modeling.md#design-principles).
 
 ## The redesign test
 

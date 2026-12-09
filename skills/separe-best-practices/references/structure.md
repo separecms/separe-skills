@@ -4,7 +4,7 @@ The Structure is the Studio's content navigation: which lists, folders and fixed
 
 **Jump to:** [When to write one](#when-to-write-one) · [Write and deploy](#write-and-deploy) · [Builders](#builders) · [Singletons](#singletons) · [Dynamic folders](#dynamic-folders) · [Porting from Sanity](#porting-from-sanity) · [Common mistakes](#common-mistakes)
 
-Docs: [Structure](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/structure.md) (every item kind, recipes, the endpoints).
+Docs: [Structure](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/structure.md) (every item kind, recipes, the endpoints).
 
 ## When to write one
 
@@ -105,13 +105,13 @@ Sources: `.distinct(type, field, { titleField })`, `.fromQuery(query, params)`, 
 6. The `(S, context)` user and client become `.roles()`, `.hiddenFor()`, `.sites()` and `$site`.
 7. Counters are `.badge(...)`, not custom components. Document views and custom React panes are not supported.
 
-Details: [Migrating from Sanity's Structure Builder](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/structure.md#migrating-from-sanitys-structure-builder).
+Details: [Migrating from Sanity's Structure Builder](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/structure.md#migrating-from-sanitys-structure-builder).
 
 ## Common mistakes
 
 | Mistake | Fix |
 |---|---|
 | The Structure an admin built in the Studio vanished after a deploy | The config has no `structure`, so the deploy reset it. Pull it (`npx separe schema pull --format structure --out structure.json`) and add it to the config, or deploy with `--skip-structure`. |
-| Form submissions missing from the Structure | By design: they are in the Submissions screen. A custom Structure can add a folder of submissions ([recipe](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/structure.md#a-submissions-folder-3-levels)). |
+| Form submissions missing from the Structure | By design: they are in the Submissions screen. A custom Structure can add a folder of submissions ([recipe](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/structure.md#a-submissions-folder-3-levels)). |
 | A list shows every type | `S.documentList()` without `.schemaType()` or `.types()`. |
 | Two items with the same `.id()` under one parent | Ids are URL segments; make them unique among siblings. |

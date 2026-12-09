@@ -4,7 +4,7 @@ The website defines the form; Separe stores what it sends. **One website form is
 
 **Jump to:** [Fields and settings](#fields-and-settings) · [Read the site's form](#1-read-the-sites-form) · [Define it](#2-define-it) · [Settings](#3-settings) · [Submit](#4-wire-the-frontend) · [Test](#5-test-it) · [Changes](#when-the-form-changes) · [Rules](#rules)
 
-Docs: [Forms and private data](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/forms.md).
+Docs: [Forms and private data](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/forms.md).
 
 ## Fields and settings
 
@@ -20,10 +20,10 @@ Tokens: deploying and changing settings need `schema:write` (Developer, the same
 Find the form in the code (a component, a template, plain HTML). For each input note:
 
 - `name`: Separe field names allow letters, digits and `_`, so rename `first-name` to `firstName` in the site too.
-- The type: `string` (one line), `text` (textarea), `email`, `phone` (tel), `url`, `number`, `boolean` (checkbox), `date`, `file`, or a choice (select, radio): `string` with `options: { list: [...] }` holding the values the site sends. Several checkboxes with one `name` (a multi-select): `array` of `string` with `options: { list: [...] }`, written as a full field (`{ name: 'topics', type: 'array', of: [{ type: 'string' }], options: { list: [...] } }`); repeated inputs arrive as an array ([Field shorthand](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/forms.md#field-shorthand)).
+- The type: `string` (one line), `text` (textarea), `email`, `phone` (tel), `url`, `number`, `boolean` (checkbox), `date`, `file`, or a choice (select, radio): `string` with `options: { list: [...] }` holding the values the site sends. Several checkboxes with one `name` (a multi-select): `array` of `string` with `options: { list: [...] }`, written as a full field (`{ name: 'topics', type: 'array', of: [{ type: 'string' }], options: { list: [...] } }`); repeated inputs arrive as an array ([Field shorthand](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/forms.md#field-shorthand)).
 - The rules: `required`, `min` / `max` (`minlength` / `maxlength` for text, `min` / `max` for numbers), `pattern`.
 - Consent checkboxes: `type: 'boolean', consent: true`, with the label text as `title` (stored with every submission).
-- A hidden input with the id of the document the page shows (the listing of a viewing request, the event of a registration): `type: 'reference', to: '<document type>'` (a list of types: `to: ['post', 'event']`; several ids: `multiple: true`, `max`). Each `to` type must be public, never a private type or a form. Separe checks each id on submit: a published document of that type that visitors can read, in the form's dataset ([Link the document the page shows](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/forms.md#link-the-document-the-page-shows)).
+- A hidden input with the id of the document the page shows (the listing of a viewing request, the event of a registration): `type: 'reference', to: '<document type>'` (a list of types: `to: ['post', 'event']`; several ids: `multiple: true`, `max`). Each `to` type must be public, never a private type or a form. Separe checks each id on submit: a published document of that type that visitors can read, in the form's dataset ([Link the document the page shows](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/forms.md#link-the-document-the-page-shows)).
 
 Skip other hidden inputs, submit buttons, captcha fields and spam traps (Separe adds its own `website` honeypot).
 
@@ -71,7 +71,7 @@ The settings the user asked for, in the Studio (Submissions › the form › **F
 { "notify": ["office@example.com"], "origins": ["https://www.example.com"], "retentionDays": 365, "dryRun": true }
 ```
 
-`400 invalid_form_settings` lists the paths to fix. `GET /v1/projects/<project>/forms/<type>` shows the fields, the settings, the endpoint and ready snippets ([Form settings](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/forms.md#form-settings)).
+`400 invalid_form_settings` lists the paths to fix. `GET /v1/projects/<project>/forms/<type>` shows the fields, the settings, the endpoint and ready snippets ([Form settings](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/forms.md#form-settings)).
 
 ## 4. Wire the frontend
 
@@ -94,8 +94,8 @@ export async function submitContact(_prev: unknown, formData: FormData) {
 }
 ```
 
-- **Check in the browser first** with `validateForm(contact, new FormData(form))` from `separe/forms` (safe in the browser) and show `fieldErrors[name]` next to each input. The server checks again ([Check a form in the browser](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/forms.md#check-a-form-in-the-browser)).
-- **Plain HTML or `fetch` from the browser**: post to `POST /p/<project>/v1/forms/<dataset>/<type>`; the site's origin must be in the form's `origins` setting. Anonymous submissions get captcha and rate limits ([Two ways to submit](https://github.com/separecms/separe/blob/v0.143.0/docs/guides/forms.md#two-ways-to-submit)).
+- **Check in the browser first** with `validateForm(contact, new FormData(form))` from `separe/forms` (safe in the browser) and show `fieldErrors[name]` next to each input. The server checks again ([Check a form in the browser](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/forms.md#check-a-form-in-the-browser)).
+- **Plain HTML or `fetch` from the browser**: post to `POST /p/<project>/v1/forms/<dataset>/<type>`; the site's origin must be in the form's `origins` setting. Anonymous submissions get captcha and rate limits ([Two ways to submit](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/forms.md#two-ways-to-submit)).
 - Keep input names exactly as the field names; extra inputs are refused as `unknown_field`.
 - A reference field: the page fills in the id, `<input type="hidden" name="listing" value={listing._id}>`, one input per id for `multiple`. JSON takes the id or `{ _ref }`, a list as an array. Never render a list of documents for visitors to pick from.
 - On `422 validation_failed`, show `error.details[].field` and `message` (the same shape as `validateForm` errors).

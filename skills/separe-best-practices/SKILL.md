@@ -5,12 +5,12 @@ license: MIT
 compatibility: For a website, app or plugin repository that depends on the separe npm package (Node 24 or newer for the CLI). Needs no MCP connection; the separe CLI reaches the Separe server over HTTP with a token or a stored separe login.
 metadata:
   audience: client
-  separe-version: ">=0.97.0 <0.144.0"
+  separe-version: ">=0.97.0 <0.145.0"
 ---
 
 # Separe best practices
 
-> **Audience:** client skill, for a coding agent in a website or plugin repository; no MCP connection needed. **Targets:** `separe >=0.97.0 <0.144.0`. Map of skills, packages and agent surfaces: [Ecosystem](https://github.com/separecms/separe/blob/v0.143.0/docs/getting-started/ecosystem.md).
+> **Audience:** client skill, for a coding agent in a website or plugin repository; no MCP connection needed. **Targets:** `separe >=0.97.0 <0.145.0`. Map of skills, packages and agent surfaces: [Ecosystem](https://github.com/separecms/separe/blob/v0.144.0/docs/getting-started/ecosystem.md).
 
 Separe is a self-hosted headless CMS that works the Sanity way: the schema is TypeScript in the site's repository, content is queried with GROQ (Separe's GROQ-lite), rich text is Portable Text, and editors write drafts and publish in the Studio. A website needs one package, `npm install separe`: the SDK (every entry point, zero runtime dependencies) and the `separe` CLI, under the MIT License. The server is a separate package (`@separecms/server`, AGPL) that a website never installs.
 
@@ -26,7 +26,7 @@ This skill is an index. Read the one or two references that match the task; each
 - Writing, testing or packaging a server plugin.
 - Reviewing a Separe codebase, or debugging stale pages, empty queries and broken previews.
 
-Related client skills: `separe-content-modeling` (how to shape the model) and `separe-migration` (moving content in from WordPress, Sanity or Markdown). To upgrade Separe, read the [upgrade guide](https://github.com/separecms/separe/blob/v0.143.0/docs/self-hosting/deployment.md#upgrading).
+Related client skills: `separe-content-modeling` (how to shape the model) and `separe-migration` (moving content in from WordPress, Sanity or Markdown). To upgrade Separe, read the [upgrade guide](https://github.com/separecms/separe/blob/v0.144.0/docs/self-hosting/deployment.md#upgrading).
 
 ## Global Rules
 
@@ -39,9 +39,9 @@ Related client skills: `separe-content-modeling` (how to shape the model) and `s
 7. **Arrays have `_key`.** Project `_key` with array items and use it as the render key (React `key`, Vue `:key`); an index breaks visual editing and reordering.
 8. **Clean stega before logic.** In draft mode strings carry invisible markers: `stegaClean()` every value used in metadata, comparisons, URLs, dates or keys.
 9. **Validation is a rule object.** `validation: { required: true, max: 120 }`, not Sanity's `(rule) => …` builder; `defineField` refuses functions.
-10. **Versions match.** Pin `separe` in `package.json` to the server's minor version; `npx separe doctor` warns when they differ; the [upgrade guide](https://github.com/separecms/separe/blob/v0.143.0/docs/self-hosting/deployment.md#upgrading) has the steps.
+10. **Versions match.** Pin `separe` in `package.json` to the server's minor version; `npx separe doctor` warns when they differ; the [upgrade guide](https://github.com/separecms/separe/blob/v0.144.0/docs/self-hosting/deployment.md#upgrading) has the steps.
 11. **Settings belong to people.** Tokens, webhooks, CORS origins, preview URLs and modules are set by a person in the Studio (the references name the screen) or over HTTP with their admin token. Never ask for an admin token to be pasted into chat.
-12. **Verify, do not guess.** Check exports in the package's `exports` map or the [SDK reference](https://github.com/separecms/separe/blob/v0.143.0/docs/reference/sdk.md), commands with `npx separe <command> --help`, and the connection with `npx separe doctor`.
+12. **Verify, do not guess.** Check exports in the package's `exports` map or the [SDK reference](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/sdk.md), commands with `npx separe <command> --help`, and the connection with `npx separe doctor`.
 
 ## Quick Reference
 
@@ -82,9 +82,9 @@ Related client skills: `separe-content-modeling` (how to shape the model) and `s
 1. New repository or a broken connection: start with [get-started](references/get-started.md).
 2. Building pages: read the framework reference, then the cross-cutting reference for the feature (images, previews, revalidation, forms, languages).
 3. Changing the model: [schema](references/schema.md) for the code and the deploy, and the `separe-content-modeling` skill for the design decision.
-4. Read further references only when the task crosses into them. The documentation pages they link are the full source; the [docs index](https://github.com/separecms/separe/blob/v0.143.0/docs/README.md) lists every page.
+4. Read further references only when the task crosses into them. The documentation pages they link are the full source; the [docs index](https://github.com/separecms/separe/blob/v0.144.0/docs/README.md) lists every page.
 5. Before you report back, run what the reference says to verify (`npx separe schema diff`, `npx separe typegen`, `npx separe doctor`, the site's own build and tests).
 
 ---
 
-_Separe 0.143.0 skill (client), from [separecms/separe](https://github.com/separecms/separe/tree/v0.143.0/skills/separe-best-practices) and mirrored to [separecms/separe-skills](https://github.com/separecms/separe-skills). Docs links point at the documentation of this version._
+_Separe 0.144.0 skill (client), from [separecms/separe](https://github.com/separecms/separe/tree/v0.144.0/skills/separe-best-practices) and mirrored to [separecms/separe-skills](https://github.com/separecms/separe-skills). Docs links point at the documentation of this version._
