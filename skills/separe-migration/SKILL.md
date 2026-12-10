@@ -5,14 +5,14 @@ license: MIT
 compatibility: For a website repository that depends on the separe npm package (Node 24 or newer). Needs no MCP connection; imports go over HTTP with a token the user provides, and some steps run where @separecms/server is installed.
 metadata:
   audience: client
-  separe-version: ">=0.91.0 <0.146.0"
+  separe-version: ">=0.91.0 <0.147.0"
 ---
 
 # Separe migration
 
-> **Audience:** client skill, for a coding agent in a website or plugin repository; no MCP connection needed. **Targets:** `separe >=0.91.0 <0.146.0`. Map of skills, packages and agent surfaces: [Ecosystem](https://github.com/separecms/separe/blob/v0.145.0/docs/getting-started/ecosystem.md).
+> **Audience:** client skill, for a coding agent in a website or plugin repository; no MCP connection needed. **Targets:** `separe >=0.91.0 <0.147.0`. Map of skills, packages and agent surfaces: [Ecosystem](https://github.com/separecms/separe/blob/v0.146.0/docs/getting-started/ecosystem.md).
 
-Move content from another system into Separe with repeatable scripts, not one-off edits. Treat a migration as a content strategy and ETL project: model first, extract to disk, transform deterministically, import in order, validate, then cut over with redirects. The site depends on the `separe` package: `npm install separe` gives the SDK (`createClient`, `separe/migrate`) and the `separe` CLI (`schema deploy`, `documents query`). Before it is on npm, install the tarball that `node scripts/pack.mjs` builds in a Separe checkout ([Ecosystem: npm packages](https://github.com/separecms/separe/blob/v0.145.0/docs/getting-started/ecosystem.md#npm-packages)).
+Move content from another system into Separe with repeatable scripts, not one-off edits. Treat a migration as a content strategy and ETL project: model first, extract to disk, transform deterministically, import in order, validate, then cut over with redirects. The site depends on the `separe` package: `npm install separe` gives the SDK (`createClient`, `separe/migrate`) and the `separe` CLI (`schema deploy`, `documents query`). Before it is on npm, install the tarball that `node scripts/pack.mjs` builds in a Separe checkout ([Ecosystem: npm packages](https://github.com/separecms/separe/blob/v0.146.0/docs/getting-started/ecosystem.md#npm-packages)).
 
 Four operations are server commands of `@separecms/server` (`npx separe-server …`, run where the server is installed or against it with `--url`, `--project` and an admin `--token`): `schema import-acf` (no server needed: `npx -p @separecms/server separe-server schema import-acf`), `dataset import`, `migration run` and `migration rename-field`. The last three also have an HTTP route, given in the references. Flat records from a spreadsheet need no script: the CSV import route maps columns to fields and updates by a unique field. There is no CSV command; send the file with `separe api` ([other-sources](references/other-sources.md#spreadsheets-and-csv)). Any other route is a `separe api` call too.
 
@@ -64,8 +64,8 @@ Sources
 3. Produce a short plan for the user: content inventory, source-to-Separe mapping, extraction, transformation, import order, validation and cutover. Get agreement.
 4. Build the scripts in the repository (for example `migration/`), run them against a scratch dataset with dry runs, fix, rerun until clean.
 5. Run against production, verify ([verification-and-cutover](references/verification-and-cutover.md)), import redirects, cut over.
-6. Deeper guides: [Migrating to Separe](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/migrating/README.md) and its source pages ([WordPress](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/migrating/wordpress.md), [Sanity](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/migrating/sanity.md), [Notion](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/migrating/notion.md), [Markdown](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/migrating/markdown.md), [other sources](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/migrating/other-sources.md)), [Backups and migration](https://github.com/separecms/separe/blob/v0.145.0/docs/self-hosting/backups-and-migration.md), [Mutations and actions](https://github.com/separecms/separe/blob/v0.145.0/docs/reference/mutations-and-actions.md).
+6. Deeper guides: [Migrating to Separe](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/migrating/README.md) and its source pages ([WordPress](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/migrating/wordpress.md), [Sanity](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/migrating/sanity.md), [Notion](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/migrating/notion.md), [Markdown](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/migrating/markdown.md), [other sources](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/migrating/other-sources.md)), [Backups and migration](https://github.com/separecms/separe/blob/v0.146.0/docs/self-hosting/backups-and-migration.md), [Mutations and actions](https://github.com/separecms/separe/blob/v0.146.0/docs/reference/mutations-and-actions.md).
 
 ---
 
-_Separe 0.145.0 skill (client), from [separecms/separe](https://github.com/separecms/separe/tree/v0.145.0/skills/separe-migration) and mirrored to [separecms/separe-skills](https://github.com/separecms/separe-skills). Docs links point at the documentation of this version._
+_Separe 0.146.0 skill (client), from [separecms/separe](https://github.com/separecms/separe/tree/v0.146.0/skills/separe-migration) and mirrored to [separecms/separe-skills](https://github.com/separecms/separe-skills). Docs links point at the documentation of this version._
