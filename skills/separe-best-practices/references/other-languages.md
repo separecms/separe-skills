@@ -1,6 +1,6 @@
 # Mobile apps and other languages with Separe
 
-Separe's API is plain HTTPS and JSON, so any language can read content: an iOS or Android app, a Laravel or Django site, a Go service, a build script. There is no SDK outside JavaScript: you make the HTTP calls the `separe` client makes, build image URLs in the query with `separe::imageUrl`, and verify webhook signatures with a few lines of HMAC. Long-form guide with tested Python, PHP, Swift and Kotlin code: [Mobile apps and other languages](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frameworks/other-languages.md).
+Separe's API is plain HTTPS and JSON, so any language can read content: an iOS or Android app, a Laravel or Django site, a Go service, a build script. There is no SDK outside JavaScript: you make the HTTP calls the `separe` client makes, build image URLs in the query with `separe::imageUrl`, and verify webhook signatures with a few lines of HMAC. Long-form guide with tested Python, PHP, Swift and Kotlin code: [Mobile apps and other languages](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/frameworks/other-languages.md).
 
 Jump to:
 
@@ -26,7 +26,7 @@ Jump to:
 | URL lookup | `GET /p/:projectId/v1/routes/:dataset/resolve?path=/blog/hello-world` | the document at a path, with redirects and alternates |
 | Content model | `GET /p/:projectId/v1/llms.txt` | the schema digest and query cheat sheet, as text |
 
-Errors are JSON with a stable `code`, a `message` and often a `hint`; log the `code` and the `hint`. Every route: [HTTP API reference](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/http-api.md).
+Errors are JSON with a stable `code`, a `message` and often a `hint`; log the `code` and the `hint`. Every route: [HTTP API reference](https://github.com/separecms/separe/blob/v0.149.0/docs/reference/http-api.md).
 
 ## Querying
 
@@ -79,10 +79,10 @@ Let the query build image URLs. `separe::imageUrl(image, options)` returns the U
 }
 ```
 
-- Options: `w`, `h`, `fit`, `fm`, `q`, `auto`, `dpr`, `blur`, `crop`, `fp-x`, `fp-y` ([GROQ-lite: image URLs](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/groq-lite.md#image-urls)).
+- Options: `w`, `h`, `fit`, `fm`, `q`, `auto`, `dpr`, `blur`, `crop`, `fp-x`, `fp-y` ([GROQ-lite: image URLs](https://github.com/separecms/separe/blob/v0.149.0/docs/reference/groq-lite.md#image-urls)).
 - Ask for one URL per rendered size; for a `srcset`, project several, or scale `w` and `h` in proportion on the client (that keeps the `rect`).
 - Size for the screen scale on mobile (`"dpr": 2`), and load with `AsyncImage` (SwiftUI), Coil or Glide (Android).
-- `mainImage.asset->url` with only `w`, `h` and `fit=crop` crops around the centre and ignores the editor's hotspot. A port of the SDK's `rect` math (Python) is in [the guide's image section](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frameworks/other-languages.md#images) if you must build URLs on the client.
+- `mainImage.asset->url` with only `w`, `h` and `fit=crop` crops around the centre and ignores the editor's hotspot. A port of the SDK's `rect` math (Python) is in [the guide's image section](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/frameworks/other-languages.md#images) if you must build URLs on the client.
 
 More on placeholders, hotspots and the media host: [images](images.md).
 
@@ -100,14 +100,14 @@ See [portable-text](portable-text.md).
 
 A server-side site caches query results and drops them when a signed webhook arrives:
 
-- The webhook body is JSON (your projection, e.g. `{_id, _type, "slug": slug.current}`); the `separe-signature` header signs the raw body with the webhook's secret. Verify against the raw bytes before parsing, and reject old timestamps. Verifiers for Python, PHP, Swift and Kotlin: [Webhooks reference: verifiers](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/webhooks.md#verifiers).
+- The webhook body is JSON (your projection, e.g. `{_id, _type, "slug": slug.current}`); the `separe-signature` header signs the raw body with the webhook's secret. Verify against the raw bytes before parsing, and reject old timestamps. Verifiers for Python, PHP, Swift and Kotlin: [Webhooks reference: verifiers](https://github.com/separecms/separe/blob/v0.149.0/docs/reference/webhooks.md#verifiers).
 - Clear what the delivery names. A tag-aware cache drops `separe:<projectId>:type:<_type>` and `separe:<projectId>:doc:<_id>`; a simple cache clears the keys for that type.
 - Laravel: put the route in `routes/api.php` (no CSRF middleware). Django: exempt it from CSRF and read `request.body`.
 - A person creates the webhook in the Studio (**Settings › API › Webhooks**); **Send test** must return 200. See [live-and-revalidation](live-and-revalidation.md).
 
 ## Live updates
 
-`/p/:projectId/v1/data/live/:dataset` is a standard Server-Sent Events stream: `URLSession.bytes(for:)` in Swift, OkHttp's `EventSource` on Android, `sseclient` in Python. Each change carries `tags` and `documentIds`: refetch what the tags name, refetch everything on `restart`, and reconnect with `Last-Event-ID` to replay what you missed ([Live content: the stream](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/live-content.md#the-stream)). Browser and app clients need no token for a public dataset; a browser origin must be a CORS origin.
+`/p/:projectId/v1/data/live/:dataset` is a standard Server-Sent Events stream: `URLSession.bytes(for:)` in Swift, OkHttp's `EventSource` on Android, `sseclient` in Python. Each change carries `tags` and `documentIds`: refetch what the tags name, refetch everything on `restart`, and reconnect with `Last-Event-ID` to replay what you missed ([Live content: the stream](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/live-content.md#the-stream)). Browser and app clients need no token for a public dataset; a browser origin must be a CORS origin.
 
 ## Drafts and previews
 

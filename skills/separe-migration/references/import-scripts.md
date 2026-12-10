@@ -1,6 +1,6 @@
 # Import scripts
 
-Patterns for the transform-and-import step with the `separe` SDK. Everything goes through the HTTP API, so validation, history, references and webhooks behave as for any write. SDK reference: [SDK](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/sdk.md); write API: [Mutations and actions](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/mutations-and-actions.md).
+Patterns for the transform-and-import step with the `separe` SDK. Everything goes through the HTTP API, so validation, history, references and webhooks behave as for any write. SDK reference: [SDK](https://github.com/separecms/separe/blob/v0.149.0/docs/reference/sdk.md); write API: [Mutations and actions](https://github.com/separecms/separe/blob/v0.149.0/docs/reference/mutations-and-actions.md).
 
 ## The client
 
@@ -53,7 +53,7 @@ for (let i = 0; i < docs.length; i += BATCH) {
 
 ## Documents as plain values
 
-Writes accept loose input and normalize it by the schema ([Input normalization](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/mutations-and-actions.md#input-normalization)):
+Writes accept loose input and normalize it by the schema ([Input normalization](https://github.com/separecms/separe/blob/v0.149.0/docs/reference/mutations-and-actions.md#input-normalization)):
 
 ```ts
 const doc = {
@@ -116,7 +116,7 @@ export default defineMigration({
 npx separe-server migration run migration/2026-11-fill-excerpt.js --url https://cms.example.com --project a1b2c3d4 --dataset production --token "$SEPARE_ADMIN_TOKEN" --dry-run
 ```
 
-The runner reads drafts too, guards each patch with `ifRevisionID`, takes a snapshot, and sends up to 1000 mutations per transaction ([Migrations as code](https://github.com/separecms/separe/blob/v0.147.0/docs/self-hosting/backups-and-migration.md#9-migrations-as-code)).
+The runner reads drafts too, guards each patch with `ifRevisionID`, takes a snapshot, and sends up to 1000 mutations per transaction ([Migrations as code](https://github.com/separecms/separe/blob/v0.149.0/docs/self-hosting/backups-and-migration.md#9-migrations-as-code)).
 
 ## Checklist for a script
 

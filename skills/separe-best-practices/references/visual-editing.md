@@ -4,7 +4,7 @@ Draft mode lets editors see unpublished changes on the real site. Visual editing
 
 **Jump to:** [Prerequisites](#prerequisites) · [Draft mode](#draft-mode) · [Settings](#settings) · [Stega](#stega) · [The overlay](#the-overlay) · [Elements without text](#elements-without-text) · [Check the connection](#check-the-connection) · [Security rules](#security-rules) · [Troubleshooting](#troubleshooting)
 
-Docs: [Visual editing](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/visual-editing.md), [Connect any frontend: draft mode](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frontend-integration.md#draft-mode-and-previews). Framework wiring: the framework references.
+Docs: [Visual editing](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/visual-editing.md), [Connect any frontend: draft mode](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/frontend-integration.md#draft-mode-and-previews). Framework wiring: the framework references.
 
 ## Prerequisites
 
@@ -99,7 +99,7 @@ This is why queries project `_id` and array `_key`s.
 
 ## Check the connection
 
-**Test preview URL** in Settings › Websites › Draft preview, **Check the connection** under the Presentation frame, or `POST /p/<project>/v1/preview/<dataset>/check` with a read token ([Check the preview connection](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/visual-editing.md#check-the-preview-connection)):
+**Test preview URL** in Settings › Websites › Draft preview, **Check the connection** under the Presentation frame, or `POST /p/<project>/v1/preview/<dataset>/check` with a read token ([Check the preview connection](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/visual-editing.md#check-the-preview-connection)):
 
 | Status | Fix |
 |---|---|

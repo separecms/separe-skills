@@ -2,7 +2,7 @@
 
 Categories, tags, topics, regions, statuses and code lists are **taxonomies**: a document type with the `taxonomy` option. Each term is a document (drafts, history, references, webhooks); content picks terms with a `reference`. Separe adds a tree manager, CSV import, merging with redirects and writes by slug or code.
 
-Guide: [Taxonomies](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/taxonomies.md).
+Guide: [Taxonomies](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/taxonomies.md).
 
 ## Which kind
 
@@ -58,13 +58,13 @@ defineField({ name: 'country', type: 'reference', to: [{ type: 'country' }] }),
 *[_type == "post" && count(topics[@._ref in separe::descendants($topicId)]) > 0]
 ```
 
-`separe::ancestors(term)` gives breadcrumbs and `separe::path(term, $lang)` a title path ([Query terms with GROQ](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/taxonomies.md#query-terms-with-groq)).
+`separe::ancestors(term)` gives breadcrumbs and `separe::path(term, $lang)` a title path ([Query terms with GROQ](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/taxonomies.md#query-terms-with-groq)).
 
 ## Common mistakes
 
 | Mistake | Fix |
 |---|---|
-| Categories as a `string` field typed by hand | a taxonomy and a `reference`; the CSV import moves existing values ([Migrating existing content](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/taxonomies.md#migrating-existing-content)) |
+| Categories as a `string` field typed by hand | a taxonomy and a `reference`; the CSV import moves existing values ([Migrating existing content](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/taxonomies.md#migrating-existing-content)) |
 | A `category` document type with home-made `parent` and `slug` fields | add `taxonomy` to it and drop the home-made fields |
 | Over-categorization: 200 tags used once each | fewer, broader terms; tags with a `max` |
 | Inconsistent granularity ("Web" next to "React 19 hooks") | restructure the tree, merge terms |

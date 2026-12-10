@@ -1,6 +1,6 @@
 # Static sites and plain JavaScript with Separe
 
-A static site reads Separe once, at build time, and publishes plain files; on publish, a webhook to the host's deploy hook starts a new build. Separe has no generator plugins (Eleventy, Hugo, Jekyll): use the `separe` client in a data file or a small pre-build script. In the browser without a build step, query the HTTP API of a public dataset directly. Long-form guide, with a complete plain HTML page: [Static sites and plain JavaScript](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frameworks/static-sites.md#plain-javascript-in-the-browser).
+A static site reads Separe once, at build time, and publishes plain files; on publish, a webhook to the host's deploy hook starts a new build. Separe has no generator plugins (Eleventy, Hugo, Jekyll): use the `separe` client in a data file or a small pre-build script. In the browser without a build step, query the HTTP API of a public dataset directly. Long-form guide, with a complete plain HTML page: [Static sites and plain JavaScript](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/frameworks/static-sites.md#plain-javascript-in-the-browser).
 
 Jump to:
 
@@ -112,7 +112,7 @@ The preset picks the events `published`, `unpublished` and `deleted` and waits 3
 - The deploy hook URL is the secret, so no signature is checked there. Treat it like a token.
 - A filter such as `_type in ["post", "page"]` skips rebuilds for content the site does not show.
 - Scheduled releases fire the webhook like a manual publish. Time-dependent content still needs a scheduled build.
-- GitHub Actions (`preset: "github-dispatch"` with `repo` and `token`) and the wait: [Webhooks: deploy hooks](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/webhooks.md#rebuild-the-website-deploy-hooks).
+- GitHub Actions (`preset: "github-dispatch"` with `repo` and `token`) and the wait: [Webhooks: deploy hooks](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/webhooks.md#rebuild-the-website-deploy-hooks).
 
 ## Drafts
 

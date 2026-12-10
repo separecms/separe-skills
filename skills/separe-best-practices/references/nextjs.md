@@ -1,6 +1,6 @@
 # Next.js with Separe
 
-Next.js (App Router) is the one framework with dedicated Separe helpers, named and shaped like `next-sanity`'s: `separe/next`, `separe/next/live`, `separe/next/revalidate` and `separe/next/visual-editing`. Every other stack uses the framework-neutral entry points. The complete, tested site is `examples/next-site` in the Separe repository, the demo project's website; the long-form guide is [Next.js](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frameworks/nextjs.md). For a server with the demo project, `npx separe example --url <server> --project <id> --token <admin token>` downloads it at the server's version, creates its tokens, writes `.env.local` and starts it on `http://localhost:3000`, where Preview shows it ([`separe example`](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/cli/server.md#example)). It is a reference to read, not a starter for a new site.
+Next.js (App Router) is the one framework with dedicated Separe helpers, named and shaped like `next-sanity`'s: `separe/next`, `separe/next/live`, `separe/next/revalidate` and `separe/next/visual-editing`. Every other stack uses the framework-neutral entry points. The complete, tested site is `examples/next-site` in the Separe repository, the demo project's website; the long-form guide is [Next.js](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/frameworks/nextjs.md). For a server with the demo project, `npx separe example --url <server> --project <id> --token <admin token>` downloads it at the server's version, creates its tokens, writes `.env.local` and starts it on `http://localhost:3000`, where Preview shows it ([`separe example`](https://github.com/separecms/separe/blob/v0.149.0/docs/reference/cli/server.md#example)). It is a reference to read, not a starter for a new site.
 
 `separe/next`, `separe/next/live` and `separe/next/revalidate` are server-only: they hold the helpers that read tokens and secrets. Import them in Server Components, Route Handlers, Server Actions and `proxy.ts` (or in `lib/separe.ts`, which only those import), never in a `'use client'` module. The package exports them under the `react-server` condition; elsewhere each helper throws `SepareServerOnlyError` (with the fix) when it is called or rendered, and a browser logs a console error in development. Pass plain data to client components as props. Scripts outside Next.js run `node --conditions=react-server`.
 
@@ -84,7 +84,7 @@ export const { separeFetch, SepareLive, getDictionary, resolveRoute, separeStati
 export const urlFor = createImageUrlBuilder(client).image
 ```
 
-`defineLive` is the counterpart of next-sanity's: `separeFetch` caches published reads with Next's data cache and tags, and in draft mode switches to the Studio's perspective, the server token and `cache: 'no-store'`. Options: [SDK reference: defineLive](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/sdk/frameworks.md#definelive).
+`defineLive` is the counterpart of next-sanity's: `separeFetch` caches published reads with Next's data cache and tags, and in draft mode switches to the Studio's perspective, the server token and `cache: 'no-store'`. Options: [SDK reference: defineLive](https://github.com/separecms/separe/blob/v0.149.0/docs/reference/sdk/frameworks.md#definelive).
 
 ## Fetching in server components
 
@@ -132,7 +132,7 @@ const { route, doc } = await resolveRoute(params, { queries, requestTag: (r) => 
 
 - Letters, digits, `.`, `_` and `-`, at most 75 characters with the prefix; an invalid tag throws before the request.
 - Shared parts get their own tag (`layout.header`, `layout.dictionary`, `sitemap`); writes too (`client.forms.submit('contact', data, { tag: 'contact.submit' })`).
-- Details: [Next.js guide: Request tags](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frameworks/nextjs.md#request-tags).
+- Details: [Next.js guide: Request tags](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/frameworks/nextjs.md#request-tags).
 
 ## Cache tags and revalidation
 
@@ -207,7 +207,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
 - The browser connects to Separe directly: the site's origin must be a CORS origin (`npx separe cors add https://www.example.com` with an admin token, or **Settings › API › CORS origins** in the Studio).
 - `browserToken` is a second viewer token with `content:read` only; without it, draft mode refreshes on published changes only.
-- The server action is public. With `SEPARE_PREVIEW_SECRET` (or `SEPARE_LIVE_SECRET`) set on the site, it only expires tags of signed live events ([Verified revalidation](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/live-content.md#verified-revalidation)).
+- The server action is public. With `SEPARE_PREVIEW_SECRET` (or `SEPARE_LIVE_SECRET`) set on the site, it only expires tags of signed live events ([Verified revalidation](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/live-content.md#verified-revalidation)).
 - Keep the webhook: it revalidates pages nobody has open.
 
 ## Images and Portable Text
@@ -244,18 +244,18 @@ import { separeSitemap } from '@/lib/separe'
 export default () => separeSitemap({ site: 'main' })
 ```
 
-`separeSitemap` adds hreflang alternates, images and the SEO plugin's sitemap settings. It returns one file of the sitemap (the first without `id`). Over 10,000 URLs, add `export const generateSitemaps = () => separeSitemapPages({ sites: ['main'] })`, pass `id: await id` and the request `host` to `separeSitemap`, and serve the index with `separeSitemapXml({ site, host, base: '/sitemap' })` from a route such as `app/api/sitemap/route.ts` that `next.config.ts` rewrites `/sitemap.xml` to (a route at `app/sitemap.xml` clashes with the metadata route) ([Next.js: Sitemap](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frameworks/nextjs.md#sitemap)). JSON-LD, robots and the GEO routes (`separe/next/geo`): [seo-geo](seo-geo.md).
+`separeSitemap` adds hreflang alternates, images and the SEO plugin's sitemap settings. It returns one file of the sitemap (the first without `id`). Over 10,000 URLs, add `export const generateSitemaps = () => separeSitemapPages({ sites: ['main'] })`, pass `id: await id` and the request `host` to `separeSitemap`, and serve the index with `separeSitemapXml({ site, host, base: '/sitemap' })` from a route such as `app/api/sitemap/route.ts` that `next.config.ts` rewrites `/sitemap.xml` to (a route at `app/sitemap.xml` clashes with the metadata route) ([Next.js: Sitemap](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/frameworks/nextjs.md#sitemap)). JSON-LD, robots and the GEO routes (`separe/next/geo`): [seo-geo](seo-geo.md).
 
-Feeds (the `feeds` module, RSS, Atom and JSON Feed): rewrite `/feed.:ext(xml|atom|json)` and `/:path+/feed.:ext(xml|atom|json)` to one route handler (`/api/feed`), and answer with `separeFeed({ path: url.pathname + url.search, site, host })` from `routes()` (a rewritten request keeps its own URL); it finds the feed that lives at that website path and answers `404` for a path without one. In `generateMetadata`, spread `separeFeedAlternates({ path: route.path, site })` into `alternates` for the `<link rel="alternate">` autodiscovery tags (a page's `alternates` replaces the layout's, so add them on the page). Which types have a feed is a setting (Settings › Feeds) or `options.feed` in the schema ([Next.js: Feeds](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frameworks/nextjs.md#feeds)). Custom feeds (`/feeds/<name>.xml`, `.json`, `.csv`) go through the same handler: add rewrites for `/feeds/:name.:ext(xml|json|csv)` and `/:lang/feeds/:name.:ext(xml|json|csv)`; `client.feeds.custom(name, { site, lang })` reads one as JSON ([Custom feeds](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/custom-feeds.md)).
+Feeds (the `feeds` module, RSS, Atom and JSON Feed): rewrite `/feed.:ext(xml|atom|json)` and `/:path+/feed.:ext(xml|atom|json)` to one route handler (`/api/feed`), and answer with `separeFeed({ path: url.pathname + url.search, site, host })` from `routes()` (a rewritten request keeps its own URL); it finds the feed that lives at that website path and answers `404` for a path without one. In `generateMetadata`, spread `separeFeedAlternates({ path: route.path, site })` into `alternates` for the `<link rel="alternate">` autodiscovery tags (a page's `alternates` replaces the layout's, so add them on the page). Which types have a feed is a setting (Settings › Feeds) or `options.feed` in the schema ([Next.js: Feeds](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/frameworks/nextjs.md#feeds)). Custom feeds (`/feeds/<name>.xml`, `.json`, `.csv`) go through the same handler: add rewrites for `/feeds/:name.:ext(xml|json|csv)` and `/:lang/feeds/:name.:ext(xml|json|csv)`; `client.feeds.custom(name, { site, lang })` reads one as JSON ([Custom feeds](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/custom-feeds.md)).
 
 ## Languages, sites and URLs
 
 - Put the language in the route (`app/[lang]/…`) and pass `$lang` to every query.
 - To let the CMS own URLs: `createSepareProxy()` in `proxy.ts` (Next.js 16; `middleware.ts` before), one `app/[lang]/[[...path]]/page.tsx` that calls `resolveRoute()`, `buildAlternates()` for hreflang and `separeSitemap()`. The proxy reads a routing snapshot; refresh it after language, URL or redirect changes with `npx separe routes pull --out separe.routing.json`.
 - UI strings: `const { t } = await getDictionary(lang)`, then `t('key', params, 'Default text')`.
-- Several sites from one project: map the host to a site id in the proxy and filter with `$site in _sites`. The proxy reads the `Host` header; pass `trustForwardedHost: true` only behind a reverse proxy you run that sets `X-Forwarded-Host` ([the host behind a proxy](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/urls-and-routing.md#the-host-behind-a-proxy)).
+- Several sites from one project: map the host to a site id in the proxy and filter with `$site in _sites`. The proxy reads the `Host` header; pass `trustForwardedHost: true` only behind a reverse proxy you run that sets `X-Forwarded-Host` ([the host behind a proxy](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/urls-and-routing.md#the-host-behind-a-proxy)).
 
-Details: [localization](localization.md), [URLs and routing: Next.js](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/urls-and-routing.md#9-nextjs).
+Details: [localization](localization.md), [URLs and routing: Next.js](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/urls-and-routing.md#9-nextjs).
 
 ## Author pages and profiles
 
@@ -275,7 +275,7 @@ export const AUTHOR = defineQuery(`*[_type == "author" && slug.current == $slug]
 - Custom fields are under `fields`; a localized one needs `separe::locale(profile->fields.tagline, $lang)`.
 - Without author documents: `getProfile(slug)`, `getProfiles()` and `getProfileContent(slug, { type: 'post' })` from `defineLive()`. They revalidate after 60 seconds, and at once with `<SepareLive />`.
 
-Guide: [User profiles and author pages](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/profiles.md#author-pages).
+Guide: [User profiles and author pages](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/profiles.md#author-pages).
 
 ## Firewall
 
@@ -293,7 +293,7 @@ export const proxy = withSepareFirewall(createSepareProxy({ config: routing }), 
 })
 ```
 
-For edge or static deployments, bundle a snapshot at build time: `npx separe firewall pull --out separe.firewall.json` and pass it as `fallbackSnapshot`. Changing the rules is a server task. See [Firewall: on your website](https://github.com/separecms/separe/blob/v0.147.0/docs/self-hosting/firewall.md#on-your-website-nextjs).
+For edge or static deployments, bundle a snapshot at build time: `npx separe firewall pull --out separe.firewall.json` and pass it as `fallbackSnapshot`. Changing the rules is a server task. See [Firewall: on your website](https://github.com/separecms/separe/blob/v0.149.0/docs/self-hosting/firewall.md#on-your-website-nextjs).
 
 ## Types
 
@@ -359,4 +359,4 @@ tags: [`post:${slug}`, `separe:${process.env.SEPARE_PROJECT_ID}:type:author`]
 - [ ] With `<SepareLive />`: the origin is a CORS origin and `SEPARE_PREVIEW_SECRET` (or `SEPARE_LIVE_SECRET`) is set.
 - [ ] `separe` matches the server's minor version (`npx separe doctor`), and types are regenerated after schema changes.
 - [ ] The client has a `requestTagPrefix` and each page passes a `requestTag` (no ids or slugs in tags).
-- [ ] The long checklist: [Checklist for production](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frameworks/nextjs.md#checklist-for-production).
+- [ ] The long checklist: [Checklist for production](https://github.com/separecms/separe/blob/v0.149.0/docs/guides/frameworks/nextjs.md#checklist-for-production).
