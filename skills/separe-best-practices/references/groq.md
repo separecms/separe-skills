@@ -4,7 +4,7 @@ Separe queries content with GROQ-lite: Sanity's GROQ with filters, projections, 
 
 **Jump to:** [Rules](#rules) · [Running a query](#running-a-query) · [Parameters](#parameters) · [Perspectives](#perspectives) · [Patterns](#patterns) · [Separe functions](#separe-functions) · [Differences from GROQ](#differences-from-groq) · [Performance and limits](#performance-and-limits) · [Errors](#errors)
 
-Docs: [Querying cookbook](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/querying.md) (recipes against the demo content), [GROQ-lite reference](https://github.com/separecms/separe/blob/v0.146.0/docs/reference/groq-lite.md) (grammar, every function).
+Docs: [Querying cookbook](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/querying.md) (recipes against the demo content), [GROQ-lite reference](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/groq-lite.md) (grammar, every function).
 
 ## Rules
 
@@ -24,7 +24,7 @@ npx separe documents get <id>
 
 Draft the query in the terminal (or the Studio's **Query** page) before you write code. In code: `client.fetch(QUERY, params)` from `separe`, or the framework helper (`separeFetch` in Next.js).
 
-Tag each query with what it is for, Sanity's way: `createClient({ …, requestTagPrefix: 'website' })` and `client.fetch(QUERY, params, { tag: 'blog.list' })` send `?tag=website.blog.list`, which Analytics filters on. One tag per page or feature, never an id or a slug; letters, digits, `.`, `_` and `-` only ([SDK reference: Request tags](https://github.com/separecms/separe/blob/v0.146.0/docs/reference/sdk/client.md#request-tags)).
+Tag each query with what it is for, Sanity's way: `createClient({ …, requestTagPrefix: 'website' })` and `client.fetch(QUERY, params, { tag: 'blog.list' })` send `?tag=website.blog.list`, which Analytics filters on. One tag per page or feature, never an id or a slug; letters, digits, `.`, `_` and `-` only ([SDK reference: Request tags](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/sdk/client.md#request-tags)).
 
 ## Parameters
 
@@ -91,7 +91,7 @@ Pages use `published`; draft mode passes the Studio's perspective with a server-
 { "total": count(*[_type == "post"]), "page": *[_type == "post"] | order(publishedAt desc)[0...20]{ _id, title } }
 ```
 
-More, with the demo data: [Querying cookbook](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/querying.md).
+More, with the demo data: [Querying cookbook](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/querying.md).
 
 ## Separe functions
 
@@ -103,9 +103,9 @@ More, with the demo data: [Querying cookbook](https://github.com/separecms/separ
 | `separe::href(link, $lang, $site?)` | The URL of a `link` field (internal, file, email, phone, anchor, external) |
 | `separe::imageUrl(image, { "w": 800, "h": 450, "fit": "crop" })` | An image URL with crop and hotspot applied ([images](images.md)) |
 | `separe::visible(sections)` | Page builder items that are not hidden and inside their schedule window |
-| `separe::descendants(term)`, `separe::ancestors(term)`, `separe::path(term, $lang)` | Taxonomy trees ([Taxonomies](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/taxonomies.md#query-terms-with-groq)) |
+| `separe::descendants(term)`, `separe::ancestors(term)`, `separe::path(term, $lang)` | Taxonomy trees ([Taxonomies](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/taxonomies.md#query-terms-with-groq)) |
 | `pt::text(body)` | Plain text of Portable Text (excerpts, search) |
-| `geo::distance(location, geo::latLng($lat, $lng))` | Metres between points ([Geo functions](https://github.com/separecms/separe/blob/v0.146.0/docs/reference/groq-lite.md#geo-functions)) |
+| `geo::distance(location, geo::latLng($lat, $lng))` | Metres between points ([Geo functions](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/groq-lite.md#geo-functions)) |
 
 ## Differences from GROQ
 
@@ -119,7 +119,7 @@ More, with the demo data: [Querying cookbook](https://github.com/separecms/separ
 | `identity()` for anonymous callers | `null` (Sanity: `"<anonymous>"`) |
 | `sanity::*`, `diff::*` | Not available |
 
-Full list: [Differences from GROQ](https://github.com/separecms/separe/blob/v0.146.0/docs/reference/groq-lite.md#differences-from-groq).
+Full list: [Differences from GROQ](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/groq-lite.md#differences-from-groq).
 
 ## Performance and limits
 

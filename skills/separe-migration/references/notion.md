@@ -1,8 +1,8 @@
 # From Notion
 
-A Notion workspace is nested pages and databases. Both map onto Separe's [Notion-style pages](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/notion-style-pages.md): a wiki becomes a page tree, a database becomes a document type with properties, and links between pages become links to documents. For an export, use the importer (below). For the Notion API, or full control of the model, write a script as for any other source ([general](general.md), [import-scripts](import-scripts.md)).
+A Notion workspace is nested pages and databases. Both map onto Separe's [Notion-style pages](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/notion-style-pages.md): a wiki becomes a page tree, a database becomes a document type with properties, and links between pages become links to documents. For an export, use the importer (below). For the Notion API, or full control of the model, write a script as for any other source ([general](general.md), [import-scripts](import-scripts.md)).
 
-Guides: [Migrating from Notion](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/migrating/notion.md), [Notion-style pages](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/notion-style-pages.md), [Knowledge base](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/knowledge-base.md).
+Guides: [Migrating from Notion](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/migrating/notion.md), [Notion-style pages](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/notion-style-pages.md), [Knowledge base](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/knowledge-base.md).
 
 ## The importer (an export)
 
@@ -42,13 +42,13 @@ Design the Separe schema first (the client skill `separe-content-modeling`), the
 | Files & media | `image` or `file` fields, or an `array` of them; upload the files |
 | Relation | a `reference` (limit 1) or an `array` of `reference` to the other type |
 | Relation shown on both databases | the same, with `inverse: { name, title }` on the reference field. Import only one side: the other is computed |
-| Rollup, Formula | a `rollup` or `formula` field ([rollups and formulas](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/notion-style-pages/connected-pages.md#rollups-and-formulas)); nothing is stored, so do not import the values |
+| Rollup, Formula | a `rollup` or `formula` field ([rollups and formulas](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/notion-style-pages/connected-pages.md#rollups-and-formulas)); nothing is stored, so do not import the values |
 | Created time, Last edited time, Created by | the system fields `_createdAt` and `_updatedAt` (set by the import; an admin token may keep `_createdAt` with `keepCreatedAt`) |
 | A property only a few pages have | a schema field the other pages leave empty |
 | Page icon (emoji), cover | the built-in `icon` and `cover` fields |
 | Sub-page | a child page: `parent: '<id of the parent page>'` |
 | Sub-items (a self-relation) | the page tree (`parent`), not a second relation |
-| Comments, page history, permissions | not migrated. Private workspaces map to a private type or [private documents](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/access-control/private-content.md#private-documents) |
+| Comments, page history, permissions | not migrated. Private workspaces map to a private type or [private documents](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/access-control/private-content.md#private-documents) |
 
 A relation with `inverse`:
 
@@ -80,7 +80,7 @@ Send the text as Markdown and everything else as explicit blocks, mixed in one a
 | Embeds, bookmarks, videos | the built-in `embed` or `video` blocks, or a link |
 | Equations | an `equation` block (`{ latex }`); a `code` block with `language: 'latex'` where the body has no `equation` member |
 | Toggle headings | a heading with `toggle: true`, its content after it |
-| Synced blocks | one original document, then a `syncedBlock` member in each page that shows it ([synced blocks](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/notion-style-pages/connected-pages.md#synced-blocks)) |
+| Synced blocks | one original document, then a `syncedBlock` member in each page that shows it ([synced blocks](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/notion-style-pages/connected-pages.md#synced-blocks)) |
 | Buttons | no equivalent: keep the text, or leave a note for an editor |
 
 Strip the hex id from titles (`Style rules 1a2b3c…` → `Style rules`), and drop the repeated title heading at the top of each exported file.
@@ -115,7 +115,7 @@ function rewriteLinks(md: string, ids: Map<string, { id: string; title: string }
 - `[text](doc:<id>)` is a link to the document. `doc:<id>#<block key>` points at one block, when you gave that block a `_key` yourself.
 - The body field must allow them: `editor: { mentions: true }` on the type, or a `mention` member and `options.links.internal` on its `block` member. Without it the write reports `unknown_member_type` for a mention and warns `link_kind_not_allowed` for a link.
 - Through the API, a mention is a rich text item of type `mention` with a `page` id, and a link has `href` set to a page URL ending in the id. Map both the same way.
-- People mentions (`@Ana`) map to `@[Ana](user:<user id>)` when Ana is a project member who may read the page (`GET /p/<project>/v1/mentions/<dataset>/people?documentId=<id>` lists them); otherwise write the name as text. Pages written one by one, or in writes of up to 10 documents, notify the people they mention; dataset imports and writes of more than 10 documents with mentions notify nobody, so load a migration that way ([Mentions of people](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/notion-style-pages/connected-pages.md#mentions-of-people)).
+- People mentions (`@Ana`) map to `@[Ana](user:<user id>)` when Ana is a project member who may read the page (`GET /p/<project>/v1/mentions/<dataset>/people?documentId=<id>` lists them); otherwise write the name as text. Pages written one by one, or in writes of up to 10 documents, notify the people they mention; dataset imports and writes of more than 10 documents with mentions notify nobody, so load a migration that way ([Mentions of people](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/notion-style-pages/connected-pages.md#mentions-of-people)).
 
 ### Relations
 
@@ -152,7 +152,7 @@ defineField({ name: 'body', type: 'array', of: [{ type: 'block' }, { type: 'data
 - Validation refuses personal views and default views of private types (`view_unavailable`); a view that does not exist is a warning (`view_missing`).
 - Websites never receive these blocks: anonymous and public reads drop them. The site queries the view's list itself.
 
-Guide: [Linked views](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/notion-style-pages/database-views.md#linked-views).
+Guide: [Linked views](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/notion-style-pages/database-views.md#linked-views).
 
 ## Check the result
 

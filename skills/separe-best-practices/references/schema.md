@@ -4,13 +4,13 @@ The content model lives in the site's repository, like a Sanity Studio's: `defin
 
 **Jump to:** [Definition syntax](#definition-syntax) · [Field types](#field-types) · [Validation](#validation) · [Diff and deploy](#diff-and-deploy) · [Owner: code or live](#owner-code-or-live) · [Rename and remove](#rename-and-remove) · [CI](#ci) · [Imports and plugins](#imports-and-plugins) · [Common mistakes](#common-mistakes)
 
-Docs: [Content modeling](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/content-modeling.md) (every field type with examples), [Schema reference](https://github.com/separecms/separe/blob/v0.146.0/docs/reference/schema.md) (every key). Working example: `examples/next-site/separe.schema.ts` in the Separe repository.
+Docs: [Content modeling](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/content-modeling.md) (every field type with examples), [Schema reference](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/schema.md) (every key). Working example: `examples/next-site/separe.schema.ts` in the Separe repository.
 
 ## Definition syntax
 
 - `defineType` for every type, `defineField` for every field, `defineArrayMember` for every member of an array's `of`. They return their argument unchanged, give autocompletion and catch mistakes when the config loads (a field without `type`, a duplicate type name, a validation function).
 - `title` is optional: leave it out when it only repeats the name; set it when it adds something (`'SEO'`, `'Alternative text'`).
-- Give every type and every non-obvious field a `description`. Editors see it, and agents read it as an instruction from the site owner ([Writing for agents](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/content-modeling.md#writing-for-agents)).
+- Give every type and every non-obvious field a `description`. Editors see it, and agents read it as an instruction from the site owner ([Writing for agents](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/content-modeling.md#writing-for-agents)).
 - `initialValue` is a plain value, not a function.
 
 ```ts
@@ -52,29 +52,29 @@ defineType({ name: 'page', type: 'document', fields: [defineField({ name: 'title
 
 ## Field types
 
-`string`, `text`, `number`, `boolean`, `date`, `datetime`, `url`, `email`, `slug`, `reference`, `array`, `object`, `image`, `file`, `block`, `geopoint`, plus `video`, `audio`, `gallery`, `code`, `table`, `range`, `color`, `country`, `time`, `link`, `embed`, `user`, `message` and `json`. Every option per type: [Field types](https://github.com/separecms/separe/blob/v0.146.0/docs/reference/schema/field-types.md#field-types).
+`string`, `text`, `number`, `boolean`, `date`, `datetime`, `url`, `email`, `slug`, `reference`, `array`, `object`, `image`, `file`, `block`, `geopoint`, plus `video`, `audio`, `gallery`, `code`, `table`, `range`, `color`, `country`, `time`, `link`, `embed`, `user`, `message` and `json`. Every option per type: [Field types](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/schema/field-types.md#field-types).
 
-`geopoint` is the one map field. `options.geometry` picks `point` (default, Sanity's `{ lat, lng }`), `points`, `line`, `polygon` (holes allowed) or `any`; all but `point` store GeoJSON (`[lng, lat]`). `options.bounds` limits the area. Query any of them as GeoJSON with `geo(field)` and render with MapLibre or Leaflet ([Maps](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/maps.md)).
+`geopoint` is the one map field. `options.geometry` picks `point` (default, Sanity's `{ lat, lng }`), `points`, `line`, `polygon` (holes allowed) or `any`; all but `point` store GeoJSON (`[lng, lat]`). `options.bounds` limits the area. Query any of them as GeoJSON with `geo(field)` and render with MapLibre or Leaflet ([Maps](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/maps.md)).
 
 | Need | Write |
 |---|---|
 | One choice | `string` with `options.list` (`layout: 'radio'` for a few) |
 | Several choices | `array` of `string` with `options.list`; free tags: `options.layout: 'tags'` |
 | Rows (FAQ, price list) | `array` of one named inline `object` |
-| Page builder | `array` of named object types ([Page builder](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/page-builder.md)) |
+| Page builder | `array` of named object types ([Page builder](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/page-builder.md)) |
 | Several references | `array` of `reference` |
 | Gallery | `gallery` (images with alt and caption, `display` grid or carousel; also a Portable Text block; `options: { hotspot: true }` for a focal point per image), or `array` of `image` with `options.layout: 'grid'` |
 | Code sample, data table in an article | `code` and `table` as members of the body's `of` ([portable-text](portable-text.md#article-blocks)) |
 | Rich text | `array` with a `block` member, plus image or object members ([portable-text](portable-text.md)) |
 | A link (internal or external) | `link` |
-| A country, or several | `country` (stores the ISO code `"SK"`; `options.countries`, `exclude`, `priority`), `array` of `country` for several. The website shows the name with `countryName(code, lang)` from `separe/countries` ([country](https://github.com/separecms/separe/blob/v0.146.0/docs/reference/schema/media-and-rich-text.md#country)) |
+| A country, or several | `country` (stores the ISO code `"SK"`; `options.countries`, `exclude`, `priority`), `array` of `country` for several. The website shows the name with `countryName(code, lang)` from `separe/countries` ([country](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/schema/media-and-rich-text.md#country)) |
 | Video or social post | `embed` |
 | An uploaded video, an audio file (podcast episode, audio version of a post) | `video`; `audio` (`options.accept`, `maxDuration`, `cover`; chapters), rendered with `separe/audio` ([images](images.md)) |
-| Categories, tags, code lists | a document type with `taxonomy: { hierarchical, maxDepth }`, picked with a `reference` ([Taxonomies](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/taxonomies.md)) |
+| Categories, tags, code lists | a document type with `taxonomy: { hierarchical, maxDepth }`, picked with a `reference` ([Taxonomies](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/taxonomies.md)) |
 | Content that exists once (settings, home page) | a document type with `singleton: true`; its id is the type name |
-| Nested pages (docs, a help center, a handbook) | a document type with `tree: { maxDepth }` ([Knowledge base](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/knowledge-base.md)) |
-| Pages edited like Notion (cover, emoji icon, properties above the text; table, board, list, gallery, calendar, timeline, map, chart and record views) | `editor: { mode: 'document', properties: [...], icon: true, cover: true }` on the type, often with `tree` ([Notion-style pages](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/notion-style-pages.md)) |
-| Internal records next to public content (a handbook, submissions) | `visibility: 'private'` on the type: the website and its tokens never read it; no SEO or share images ([Private types](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/access-control/private-content.md#private-types)) |
+| Nested pages (docs, a help center, a handbook) | a document type with `tree: { maxDepth }` ([Knowledge base](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/knowledge-base.md)) |
+| Pages edited like Notion (cover, emoji icon, properties above the text; table, board, list, gallery, calendar, timeline, map, chart and record views) | `editor: { mode: 'document', properties: [...], icon: true, cover: true }` on the type, often with `tree` ([Notion-style pages](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/notion-style-pages.md)) |
+| Internal records next to public content (a handbook, submissions) | `visibility: 'private'` on the type: the website and its tokens never read it; no SEO or share images ([Private types](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/access-control/private-content.md#private-types)) |
 | Translated text | `localized: true` on the field, or `i18n: 'document'` on the type ([localization](localization.md)) |
 | A website form | `defineForm({ name, fields })` ([forms](forms.md)) |
 
@@ -113,7 +113,7 @@ defineField({
 | Advice, not a blocker | add `level: 'warning'` |
 | A custom condition | `{ expr: '!defined(@.endsAt) || @.endsAt > @.startsAt', message: '…' }` (GROQ-lite; `@` is the value, `^` its parent) |
 
-Drafts are saved even when invalid; publishing needs zero errors; warnings never block. Every issue code: [Validation codes](https://github.com/separecms/separe/blob/v0.146.0/docs/reference/validation-codes.md).
+Drafts are saved even when invalid; publishing needs zero errors; warnings never block. Every issue code: [Validation codes](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/validation-codes.md).
 
 ## Diff and deploy
 
@@ -125,11 +125,11 @@ Drafts are saved even when invalid; publishing needs zero errors; warnings never
 | Change | What happens |
 |---|---|
 | New types, optional fields, relaxed rules, new titles and descriptions | Deploys. |
-| Removed field | Deploys; values stay (reported as `unknown_field`); a `fields_removed_with_data` warning gives the counts. List and clean them up later: [Data integrity](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/data-integrity.md). |
+| Removed field | Deploys; values stay (reported as `unknown_field`); a `fields_removed_with_data` warning gives the counts. List and clean them up later: [Data integrity](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/data-integrity.md). |
 | Breaking change no document fails (a new required field on an empty type) | Deploys with a `breaking_change_saved` warning. |
 | Breaking change existing documents fail | Exit code `2` (`409 schema_breaking_change` over HTTP). Agree a plan with the user: make the field optional, fix the content, then tighten; or `--force` and fix afterwards. |
 
-Exit codes: `0` ok or no changes, `1` an error (or `diff --exit-code` found changes), `2` deploy refused. `--json` gives `{ changes, breaking, impact, forceRequired, warnings, owner }`. After a deploy every document is re-validated in the background. All flags: [Targets and flags](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/content-modeling/deploying.md#targets-and-flags).
+Exit codes: `0` ok or no changes, `1` an error (or `diff --exit-code` found changes), `2` deploy refused. `--json` gives `{ changes, breaking, impact, forceRequired, warnings, owner }`. After a deploy every document is re-validated in the background. All flags: [Targets and flags](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/content-modeling/deploying.md#targets-and-flags).
 
 The Structure deploys in the same command ([structure](structure.md)); `--skip-structure` leaves the stored one alone.
 
@@ -155,12 +155,12 @@ npx separe schema deploy --takeover             # replaces the live schema; the 
 
 ## Rename and remove
 
-- **Rename a field:** rename it in code and deploy, then move the values. Moving values is a server command, run by the person with an admin token where `@separecms/server` is installed: `npx separe-server migration rename-field --type post --from summary --to excerpt --no-schema --dry-run`, then without `--dry-run`. It takes a snapshot first ([Renaming a field](https://github.com/separecms/separe/blob/v0.146.0/docs/self-hosting/backups-and-migration.md#10-renaming-a-field)). `--from` takes a path for nested fields (`seo.metaTitle`, `"steps[].heading"`), and `--type` an object type to rename a field of a reusable group in every type that uses or includes it.
+- **Rename a field:** rename it in code and deploy, then move the values. Moving values is a server command, run by the person with an admin token where `@separecms/server` is installed: `npx separe-server migration rename-field --type post --from summary --to excerpt --no-schema --dry-run`, then without `--dry-run`. It takes a snapshot first ([Renaming a field](https://github.com/separecms/separe/blob/v0.147.0/docs/self-hosting/backups-and-migration.md#10-renaming-a-field)). `--from` takes a path for nested fields (`seo.metaTitle`, `"steps[].heading"`), and `--type` an object type to rename a field of a reusable group in every type that uses or includes it.
 - **A rename never merges two fields:** when the new name is already a field, or documents hold a different value under both names, it stops with `409 conflict` before writing anything. To merge two fields, move the values with a migration and remove the old field.
 - **Never rename by adding a field and deleting the old one:** the old values are orphaned.
 - **Remove a field:** leave it out. The deploy warns while documents hold values.
 - **Delete a type:** remove it and deploy.
-- **Bulk content changes:** `defineMigration` from `separe/migrate`, run with `npx separe-server migration run <file>` ([Migrations as code](https://github.com/separecms/separe/blob/v0.146.0/docs/self-hosting/backups-and-migration.md#9-migrations-as-code)).
+- **Bulk content changes:** `defineMigration` from `separe/migrate`, run with `npx separe-server migration run <file>` ([Migrations as code](https://github.com/separecms/separe/blob/v0.147.0/docs/self-hosting/backups-and-migration.md#9-migrations-as-code)).
 
 ## CI
 
@@ -168,7 +168,7 @@ npx separe schema deploy --takeover             # replaces the live schema; the 
 - The token: a Developer token in the CI secrets, exposed as the variable in `api.tokenEnv`.
 - Never `--force` or `--takeover` in CI.
 
-Example workflow: [Content modeling: CI](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/content-modeling/deploying.md#ci).
+Example workflow: [Content modeling: CI](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/content-modeling/deploying.md#ci).
 
 ## Imports and plugins
 

@@ -4,7 +4,7 @@ Published pages are cached; a signed webhook tells the site what changed when so
 
 **Jump to:** [Pick a strategy](#pick-a-strategy) · [Cache tags](#cache-tags) · [The query cache](#the-query-cache-any-framework) · [The revalidation webhook](#the-revalidation-webhook) · [Live content](#live-content) · [Scheduled content](#scheduled-content) · [Debugging stale content](#debugging-stale-content)
 
-Docs: [Connect any frontend: caching and revalidation](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/frontend-integration.md#caching-and-revalidation), [Webhooks](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/webhooks.md), [Live content](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/live-content.md). Next.js specifics: [nextjs](nextjs.md).
+Docs: [Connect any frontend: caching and revalidation](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frontend-integration.md#caching-and-revalidation), [Webhooks](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/webhooks.md), [Live content](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/live-content.md). Next.js specifics: [nextjs](nextjs.md).
 
 ## Pick a strategy
 
@@ -82,11 +82,11 @@ It lives in one process. Several instances or serverless functions need a shared
 
    `readWebhook` verifies the signature against the **raw body** before parsing and refuses timestamps more than five minutes off. Never parse the JSON first and verify afterwards. Purge your CDN in the same handler if you use one.
 
-2. **The webhook.** A person creates it in **Settings › API › Webhooks › New webhook** (or `POST /v1/projects/<project>/hooks` with their admin token): URL `https://<site>/api/revalidate`, the dataset, events `published`, `unpublished`, `deleted`, projection `{_id, _type, "slug": slug.current}`. The signing secret is shown once; it becomes `SEPARE_WEBHOOK_SECRET` on the site ([Creating a webhook](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/webhooks.md#creating-a-webhook)). Filters can fire only on relevant changes, e.g. `delta::changedAny(slug)` ([Filter on what changed](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/webhooks.md#filter-on-what-changed)).
+2. **The webhook.** A person creates it in **Settings › API › Webhooks › New webhook** (or `POST /v1/projects/<project>/hooks` with their admin token): URL `https://<site>/api/revalidate`, the dataset, events `published`, `unpublished`, `deleted`, projection `{_id, _type, "slug": slug.current}`. The signing secret is shown once; it becomes `SEPARE_WEBHOOK_SECRET` on the site ([Creating a webhook](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/webhooks.md#creating-a-webhook)). Filters can fire only on relevant changes, e.g. `delta::changedAny(slug)` ([Filter on what changed](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/webhooks.md#filter-on-what-changed)).
 
 3. **Test it** once the site is deployed: **Send test** on the webhook (a signed `separe.test` body the route accepts) must return 200. **Deliveries** shows each request and the response; failed ones are retried.
 
-Other languages verify the signature by hand: [Webhook verifiers](https://github.com/separecms/separe/blob/v0.146.0/docs/reference/webhooks.md#verifiers).
+Other languages verify the signature by hand: [Webhook verifiers](https://github.com/separecms/separe/blob/v0.147.0/docs/reference/webhooks.md#verifiers).
 
 ## Live content
 
@@ -110,7 +110,7 @@ for await (const event of stream) {
 - Drafts in the browser (`includeDrafts: true`) need a `content:read` browser token and draft mode only.
 - A server-rendered page must drop its server cache entry before the browser refetches, or the browser gets the old page again.
 - Limits: 20 open streams per token, user or IP (`429 too_many_connections`); a reverse proxy must not buffer the stream and must keep its read timeout above the 25-second ping.
-- Endpoints that expire tags for the browser accept only tags proven by signed events (`verifiedLiveTags` from `separe/next/live`), which needs a preview secret on the project ([Verified revalidation](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/live-content.md#verified-revalidation)).
+- Endpoints that expire tags for the browser accept only tags proven by signed events (`verifiedLiveTags` from `separe/next/live`), which needs a preview secret on the project ([Verified revalidation](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/live-content.md#verified-revalidation)).
 
 ## Scheduled content
 

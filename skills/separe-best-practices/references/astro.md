@@ -1,6 +1,6 @@
 # Astro with Separe
 
-Separe has no Astro integration package (there is no `@sanity/astro` counterpart). An Astro site uses the framework-neutral entry points: the client from `separe`, the query cache from `separe/live`, draft mode from `separe/preview`, the webhook check from `separe/webhooks` and the overlay from `separe/visual-editing`. The long-form guide, [Astro](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/frameworks/astro.md), has every file of a complete site (Astro 7, `@astrojs/node`).
+Separe has no Astro integration package (there is no `@sanity/astro` counterpart). An Astro site uses the framework-neutral entry points: the client from `separe`, the query cache from `separe/live`, draft mode from `separe/preview`, the webhook check from `separe/webhooks` and the overlay from `separe/visual-editing`. The long-form guide, [Astro](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frameworks/astro.md), has every file of a complete site (Astro 7, `@astrojs/node`).
 
 Jump to:
 
@@ -63,7 +63,7 @@ Never use the `PUBLIC_` prefix for Separe values. The read token (viewer role) a
 
 ## The data module
 
-Take the short modules from the [Astro guide](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/frameworks/astro.md#the-data-module) instead of writing them: `src/lib/server/separe.ts` (client, cache, `load()`), `src/lib/queries.ts`, `src/middleware.ts`, `src/env.d.ts` and the components. Save [the render module](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/frontend-integration.md#the-render-module) as `src/lib/render.ts` (images and Portable Text). The data module is the generic one from [Connect any frontend: the data module](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/frontend-integration.md#the-data-module), reading `astro:env/server`:
+Take the short modules from the [Astro guide](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frameworks/astro.md#the-data-module) instead of writing them: `src/lib/server/separe.ts` (client, cache, `load()`), `src/lib/queries.ts`, `src/middleware.ts`, `src/env.d.ts` and the components. Save [the render module](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frontend-integration.md#the-render-module) as `src/lib/render.ts` (images and Portable Text). The data module is the generic one from [Connect any frontend: the data module](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frontend-integration.md#the-data-module), reading `astro:env/server`:
 
 ```ts
 // src/lib/server/separe.ts (the essentials)
@@ -243,7 +243,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 })
 ```
 
-Changing the rules is a server task (an admin in the Studio, or the `separe-admin` skill). Prerendered pages are not protected: they are files on the host. See [Firewall: other frameworks](https://github.com/separecms/separe/blob/v0.146.0/docs/self-hosting/firewall.md#other-frameworks).
+Changing the rules is a server task (an admin in the Studio, or the `separe-admin` skill). Prerendered pages are not protected: they are files on the host. See [Firewall: other frameworks](https://github.com/separecms/separe/blob/v0.147.0/docs/self-hosting/firewall.md#other-frameworks).
 
 ## Common mistakes
 
@@ -278,4 +278,4 @@ const post = await load(POST, params, { draft: Astro.locals.draft })
 - [ ] The webhook's test delivery returns 200; pages that dereference other types pass their type tags.
 - [ ] Draft routes export `GET` and `POST`; the preview check answers `ok`.
 - [ ] Several instances or serverless: live invalidation per instance or the platform's cache purged from the webhook route.
-- [ ] Deployment notes: [Astro: deployment notes](https://github.com/separecms/separe/blob/v0.146.0/docs/guides/frameworks/astro.md#deployment-notes).
+- [ ] Deployment notes: [Astro: deployment notes](https://github.com/separecms/separe/blob/v0.147.0/docs/guides/frameworks/astro.md#deployment-notes).
