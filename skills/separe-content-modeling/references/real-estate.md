@@ -1,6 +1,6 @@
 # Real estate models
 
-An agency's site, a developer's new-build project or a listings portal. The things are listings, developments with their units, agents, offices and districts; the pages come from them. Guide with the full code, queries and automations: [Real estate websites](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/real-estate.md).
+An agency's site, a developer's new-build project or a listings portal. The things are listings, developments with their units, agents, offices and districts; the pages come from them. Guide with the full code, queries and automations: [Real estate websites](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/real-estate.md).
 
 ## Which types
 

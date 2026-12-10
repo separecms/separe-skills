@@ -4,7 +4,7 @@ Separe has full-text search built in: ranked, typo tolerant, as you type, per la
 
 **Jump to:** [Search a site](#search-a-site) · [A search page](#a-search-page) · [Weights](#weights) · [Rules](#rules)
 
-Docs: [Search](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/search.md), the endpoint: [HTTP API: Search](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/http-api/querying.md#search).
+Docs: [Search](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/search.md), the endpoint: [HTTP API: Search](https://github.com/separecms/separe/blob/v0.145.0/docs/reference/http-api/querying.md#search).
 
 ## Search a site
 

@@ -2,7 +2,7 @@
 
 Schemas change while content exists. Separe classifies every change, reports its impact on real documents and refuses changes that would break published content unless forced. Plan model changes so content never ends up orphaned or invalid.
 
-Guides: [Content modeling: evolving a schema](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/content-modeling/deploying.md#evolving-a-schema), [Schema changes and impact](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/schema/checks-and-changes.md#schema-changes-and-impact).
+Guides: [Content modeling: evolving a schema](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/content-modeling/deploying.md#evolving-a-schema), [Schema changes and impact](https://github.com/separecms/separe/blob/v0.145.0/docs/reference/schema/checks-and-changes.md#schema-changes-and-impact).
 
 ## Always look first
 
@@ -37,7 +37,7 @@ Show the user the diff and the impact table before any deploy that is not purely
 Never add a new field and delete the old one: the old values stay behind as `unknown_field`.
 
 1. Rename it in code.
-2. Move the values (a field inside a group or a list takes a path in `--from`: `seo.metaTitle`, `"steps[].heading"`; a field of a reusable group takes `--type <the object type>` and moves in every type that uses it). That is a server command, run where `@separecms/server` is installed, with an admin token: `npx separe-server migration rename-field --type post --from summary --to excerpt --no-schema --dry-run`, then without `--dry-run` ([Renaming a field](https://github.com/separecms/separe/blob/v0.144.0/docs/self-hosting/backups-and-migration.md#10-renaming-a-field)). It takes a snapshot and moves drafts too.
+2. Move the values (a field inside a group or a list takes a path in `--from`: `seo.metaTitle`, `"steps[].heading"`; a field of a reusable group takes `--type <the object type>` and moves in every type that uses it). That is a server command, run where `@separecms/server` is installed, with an admin token: `npx separe-server migration rename-field --type post --from summary --to excerpt --no-schema --dry-run`, then without `--dry-run` ([Renaming a field](https://github.com/separecms/separe/blob/v0.145.0/docs/self-hosting/backups-and-migration.md#10-renaming-a-field)). It takes a snapshot and moves drafts too.
 3. `npx separe schema deploy`.
 
 A rename never merges two fields: when the new name is already a field, or documents hold a different value under both names, it stops with `409 conflict` and writes nothing. Merging two fields is a migration (below), then the old field is removed.
@@ -60,7 +60,7 @@ Find the documents first: `npx separe documents query '*[_type == "event" && kin
 
 ### Clean up after a change
 
-A deploy never removes content. Values of removed fields, values of an old type and list items of removed types stay in the documents, and `schema diff` warns with the count per kind. The Studio lists them in **Schema › the type › Data check** ([Data integrity](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/data-integrity.md)).
+A deploy never removes content. Values of removed fields, values of an old type and list items of removed types stay in the documents, and `schema diff` warns with the count per kind. The Studio lists them in **Schema › the type › Data check** ([Data integrity](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/data-integrity.md)).
 
 List them, then clean up what the user no longer needs, with the data integrity routes:
 
@@ -81,4 +81,4 @@ Switching `i18n` between `field` and `document` is a content migration: field-le
 - `--force` and `--takeover` only with the user's explicit agreement, never in CI.
 - After every deploy the server re-validates documents in the background; the Studio dashboard and `GET /p/<project>/v1/data/issues/<dataset>` list what now fails.
 - Regenerate types after each change: `npx separe typegen`.
-- People in the Studio can ask the AI assistant for a change instead. It answers with a card: the diff, the documents it affects, the server's check, and **Apply** or, for a schema in code, the `defineType` code and `npx separe schema deploy` to copy ([Schema changes](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/ai-assistant.md#schema-changes)). When the user pastes such code, replace the whole type in `separe.config.ts` with it and run `schema diff` before the deploy, as for any change.
+- People in the Studio can ask the AI assistant for a change instead. It answers with a card: the diff, the documents it affects, the server's check, and **Apply** or, for a schema in code, the `defineType` code and `npx separe schema deploy` to copy ([Schema changes](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/ai-assistant.md#schema-changes)). When the user pastes such code, replace the whole type in `separe.config.ts` with it and run `schema diff` before the deploy, as for any change.

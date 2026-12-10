@@ -2,7 +2,7 @@
 
 Two parts: the **schema** comes from the ACF field groups with a converter in the server CLI (`separe-server`, package `@separecms/server`); the **content** is read from the WP REST API (or WP-CLI, or the WordPress database) by a script that writes it with the Separe API, CLI or MCP. The script also turns the HTML into Portable Text (or Markdown).
 
-Guide: [Migrating from WordPress](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/migrating/wordpress.md).
+Guide: [Migrating from WordPress](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/migrating/wordpress.md).
 
 ## Concepts
 
@@ -35,7 +35,7 @@ npx -p @separecms/server separe-server schema import-acf acf-export.json --out s
 - Review the model with the client skill `separe-content-modeling`: WordPress models are often page-shaped (a hero title field on every page type). Location rules for templates or roles have no direct equivalent: use `conditions` or a separate type.
 - Import the generated types in `separe.config.ts`, then `npx separe schema diff` and `npx separe schema deploy`.
 
-The full ACF field mapping (every field type, options and limits) is in [Field type mapping](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/migrating/wordpress.md#field-type-mapping).
+The full ACF field mapping (every field type, options and limits) is in [Field type mapping](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/migrating/wordpress.md#field-type-mapping).
 
 ## 2. Extract the content
 
@@ -76,7 +76,7 @@ The server converts Markdown, not HTML. Two options:
 1. **HTML to Markdown, then send Markdown.** A library such as `turndown` in the migration script (a dev dependency of the script, not of the site). Good for text-heavy posts. The server then converts headings, quotes, lists, bold, italic, inline code, strike-through and links, and fenced code and pipe tables where the field has `code` and `table` members. Anything else (images, HTML, shortcodes) stays text and comes back as a `markdown_flattened` warning per block: handle those as below.
 2. **HTML straight to blocks** with a Portable Text deserializer such as `@portabletext/block-tools` (needs a DOM, for example JSDOM) and your own rules for images, embeds and shortcodes.
 
-Either way, handle explicitly. The body field lists the built-in blocks in its `of`: `[{ type: 'block' }, { type: 'image', name: 'inlineImage' }, { type: 'code' }, { type: 'table' }, { type: 'gallery' }, { type: 'embed' }]` ([Schema reference: article blocks](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/schema/media-and-rich-text.md#gallery-code-and-table)). Declare a custom object only for what has no built-in block.
+Either way, handle explicitly. The body field lists the built-in blocks in its `of`: `[{ type: 'block' }, { type: 'image', name: 'inlineImage' }, { type: 'code' }, { type: 'table' }, { type: 'gallery' }, { type: 'embed' }]` ([Schema reference: article blocks](https://github.com/separecms/separe/blob/v0.145.0/docs/reference/schema/media-and-rich-text.md#gallery-code-and-table)). Declare a custom object only for what has no built-in block.
 
 | In the HTML | Write |
 |---|---|
@@ -93,7 +93,7 @@ Rewrite internal links (`https://old.example.com/2024/05/slug/`) to the new URLs
 
 ## 4. Import
 
-Dates: give the post type `options: { dates: { published: 'publishedAt', updated: 'updatedAt' } }` ([Type options](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/schema/types.md#type-options)) so later publishes keep the post date and move the updated date like WordPress. Import published posts with `mutate` (`createOrReplace` of the published id, `keepCreatedAt: true`): a direct write keeps the `publishedAt` and `updatedAt` you send, a `publish` action would set `updatedAt` to the import time. Guide: [Dates](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/migrating/wordpress.md#dates).
+Dates: give the post type `options: { dates: { published: 'publishedAt', updated: 'updatedAt' } }` ([Type options](https://github.com/separecms/separe/blob/v0.145.0/docs/reference/schema/types.md#type-options)) so later publishes keep the post date and move the updated date like WordPress. Import published posts with `mutate` (`createOrReplace` of the published id, `keepCreatedAt: true`): a direct write keeps the `publishedAt` and `updatedAt` you send, a `publish` action would set `updatedAt` to the import time. Guide: [Dates](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/migrating/wordpress.md#dates).
 
 1. Taxonomy terms first. Per taxonomy, a CSV (`code;slug;title;parent`) through the import route (`content:write`; the Studio's tree manager does the same):
 
@@ -102,7 +102,7 @@ Dates: give the post type `options: { dates: { published: 'publishedAt', updated
      -H "Authorization: Bearer $SEPARE_MIGRATION_TOKEN" -H 'Content-Type: text/csv' --data-binary @migration/out/categories.csv
    ```
 
-   New terms get ids `<taxonomy>-<code or slug>`; posts then reference them by slug or code. A real run with a bad row writes nothing and answers `422 terms_import_failed` (the report is in `error.details`); send `skipErrors=true` to import the other rows. A frozen dataset answers `409 dataset_frozen` ([Import and export](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/taxonomies.md#import-and-export-csv--json)).
+   New terms get ids `<taxonomy>-<code or slug>`; posts then reference them by slug or code. A real run with a bad row writes nothing and answers `422 terms_import_failed` (the report is in `error.details`); send `skipErrors=true` to import the other rows. A frozen dataset answers `409 dataset_frozen` ([Import and export](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/taxonomies.md#import-and-export-csv--json)).
 2. Authors (`person`), then media (uploads; keep the URL-to-asset-id map), then posts and pages in batched transactions ([import-scripts](import-scripts.md)).
 3. Options pages: one `createOrReplace` of the singleton (`_id` = type name).
 

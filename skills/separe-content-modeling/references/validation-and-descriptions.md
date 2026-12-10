@@ -2,7 +2,7 @@
 
 Validation keeps the website from breaking; descriptions tell editors and agents what a field is for. Both are part of the model, and agents read both: the MCP schema digest and `llms.txt` include type and field descriptions, rules and conditions.
 
-Guides: [Content modeling: validation](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/content-modeling/fields.md#validation), [Writing for agents](https://github.com/separecms/separe/blob/v0.144.0/docs/guides/content-modeling.md#writing-for-agents). Keys: [Schema reference: validation rules](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/schema/fields.md#validation-rules). Codes: [Validation codes](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/validation-codes.md).
+Guides: [Content modeling: validation](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/content-modeling/fields.md#validation), [Writing for agents](https://github.com/separecms/separe/blob/v0.145.0/docs/guides/content-modeling.md#writing-for-agents). Keys: [Schema reference: validation rules](https://github.com/separecms/separe/blob/v0.145.0/docs/reference/schema/fields.md#validation-rules). Codes: [Validation codes](https://github.com/separecms/separe/blob/v0.145.0/docs/reference/validation-codes.md).
 
 ## Rule objects, not rule builders
 
@@ -74,7 +74,7 @@ defineField({ name: 'notes', type: 'text', readOnly: { field: 'locked', op: '=='
 - `hidden: true` only hides the field in the Studio; the value is still validated and agents can still write it.
 - There are no `conditions`, `requiredIf` or `readOnlyIf` keys; the schema check refuses them and names the replacement.
 
-Details: [Schema reference: conditional fields](https://github.com/separecms/separe/blob/v0.144.0/docs/reference/schema/fields.md#conditional-fields). Use conditions sparingly: a type with many of them is often two types.
+Details: [Schema reference: conditional fields](https://github.com/separecms/separe/blob/v0.145.0/docs/reference/schema/fields.md#conditional-fields). Use conditions sparingly: a type with many of them is often two types.
 
 ## Descriptions written for people and agents
 
