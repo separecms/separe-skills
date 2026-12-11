@@ -2,7 +2,7 @@
 
 Separe has the same building blocks as Sanity: **document types** (stored as top-level documents) and **object types** (shapes stored inside a document). Choosing correctly decides what can be referenced, published, translated and queried on its own.
 
-Guides: [Content modeling: document types and object types](https://github.com/separecms/separe/blob/v0.151.0/docs/guides/content-modeling.md#document-types-and-object-types), [Singletons](https://github.com/separecms/separe/blob/v0.151.0/docs/guides/content-modeling/fields.md#singletons). Keys: [Schema reference: type definition](https://github.com/separecms/separe/blob/v0.151.0/docs/reference/schema/types.md#type-definition).
+Guides: [Content modeling: document types and object types](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/content-modeling.md#document-types-and-object-types), [Singletons](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/content-modeling/fields.md#singletons). Keys: [Schema reference: type definition](https://github.com/separecms/separe/blob/v0.152.0/docs/reference/schema/types.md#type-definition).
 
 ## Decision table
 
@@ -86,7 +86,7 @@ export const siteSettings = defineType({
 ```
 
 - The id **is** the type name (`siteSettings`, draft `drafts.siteSettings`). Another id fails with `singleton_id`; a second create with `document_exists`. You do not set this up in the Structure: the Studio opens singletons directly, and the default Structure lists them first.
-- Per-site singletons (`singleton: 'perSite'`) have ids `<type>--<siteId>` and follow the Studio's site switcher ([Multisite: per-site singletons](https://github.com/separecms/separe/blob/v0.151.0/docs/guides/multisite.md#3-per-site-singletons)).
+- Per-site singletons (`singleton: 'perSite'`) have ids `<type>--<siteId>` and follow the Studio's site switcher ([Multisite: per-site singletons](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/multisite.md#3-per-site-singletons)).
 - Singletons cannot use document-level i18n: translate them with `localized: true` fields.
 - Query with `*[_id == "siteSettings"][0]`.
 
@@ -106,5 +106,5 @@ export const siteSettings = defineType({
 ## Private and form types
 
 - `visibility: 'private'` keeps a type away from anonymous readers (internal records). It does not make sense for anything the website renders: private types never get SEO, a sitemap entry or share images, and the deploy refuses `options.seo` (and `options.og` other than `false`) on them.
-- `perDocumentVisibility: true` lets single documents differ from their type: a private post among public ones, or a shared page in a private knowledge base. `visibility` becomes the default; editors switch a document in the Studio (**Make private…** / **Make public…**). A private document gets 404 on the website and leaves sitemaps, `llms.txt` and feeds; a public document of a private type gets a URL, SEO and a share image. Not for form types ([Private documents](https://github.com/separecms/separe/blob/v0.151.0/docs/guides/access-control/private-content.md#private-documents)).
-- Website forms are `defineForm(...)` types: private, with submissions read in Submissions. One website form is one form type ([Forms](https://github.com/separecms/separe/blob/v0.151.0/docs/guides/forms.md)); the client skill `separe-best-practices` (its `forms` reference) wires them up.
+- `perDocumentVisibility: true` lets single documents differ from their type: a private post among public ones, or a shared page in a private knowledge base. `visibility` becomes the default; editors switch a document in the Studio (**Make private…** / **Make public…**). A private document gets 404 on the website and leaves sitemaps, `llms.txt` and feeds; a public document of a private type gets a URL, SEO and a share image. Not for form types ([Private documents](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/access-control/private-content.md#private-documents)).
+- Website forms are `defineForm(...)` types: private, with submissions read in Submissions. One website form is one form type ([Forms](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/forms.md)); the client skill `separe-best-practices` (its `forms` reference) wires them up.

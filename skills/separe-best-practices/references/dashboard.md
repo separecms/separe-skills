@@ -4,7 +4,7 @@ The project dashboard is the first screen of a project in the Studio: sections o
 
 **Jump to:** [When to define one](#when-to-define-one) · [Write and deploy](#write-and-deploy) · [Widgets](#widgets) · [Managed in code](#managed-in-code) · [Common mistakes](#common-mistakes)
 
-Docs: [Dashboards › Define the dashboard in code](https://github.com/separecms/separe/blob/v0.151.0/docs/guides/dashboards.md#define-the-dashboard-in-code) (the widgets, ownership, the routes).
+Docs: [Dashboards › Define the dashboard in code](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/dashboards.md#define-the-dashboard-in-code) (the widgets, ownership, the routes).
 
 ## When to define one
 

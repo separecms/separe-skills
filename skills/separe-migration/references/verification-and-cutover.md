@@ -73,7 +73,7 @@ curl -X POST "$SEPARE_URL/v1/projects/$SEPARE_PROJECT_ID/redirects/production/im
 
 - Redirects are all or nothing; the response lists `created`, `updated`, `unchanged`, `errors` and `warnings`. Loops fail with `redirect_loop`; point chains at the final URL.
 - `mode: "replace"` deletes manual redirects that are not in the input: only with the user's agreement.
-- The website must apply the redirects (Next.js: the routing proxy; other stacks: read them from the routes API). See [URLs and routing: redirect manager](https://github.com/separecms/separe/blob/v0.151.0/docs/guides/urls-and-routing.md#redirect-manager).
+- The website must apply the redirects (Next.js: the routing proxy; other stacks: read them from the routes API). See [URLs and routing: redirect manager](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/urls-and-routing.md#redirect-manager).
 - A `from` with a query (`/?p=123`) matches only that query, never the bare path.
 - After a promote, the staging dataset's redirects are in production too (merged; conflicts are listed in the promote result).
 
@@ -105,7 +105,7 @@ npx separe api PATCH datasets/migration --data '{ "frozen": false }'
 - Freeze to check a finished import without edits landing in between, and as the content freeze on the Separe side at cutover. Unfreeze before the next run.
 - Over MCP, the server skill `separe-admin` freezes and unfreezes with its dataset tool.
 
-Guide: [Datasets: freeze a dataset](https://github.com/separecms/separe/blob/v0.151.0/docs/guides/datasets.md#freeze-a-dataset).
+Guide: [Datasets: freeze a dataset](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/datasets.md#freeze-a-dataset).
 
 ## Cutover
 
