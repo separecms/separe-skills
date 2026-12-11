@@ -1,10 +1,10 @@
 {
   "name": "separe-skills",
-  "version": "0.149.0",
-  "separe": ">=0.90.0 <0.150.0",
+  "version": "0.150.0",
+  "separe": ">=0.90.0 <0.151.0",
   "source": {
     "repository": "https://github.com/separecms/separe",
-    "ref": "v0.149.0",
+    "ref": "v0.150.0",
     "path": "skills"
   },
   "install": "npx skills add separecms/separe-skills",
@@ -13,7 +13,7 @@
       "name": "separe-best-practices",
       "description": "Separe development best practices for a website, app or plugin repository - setup with the separe package and CLI, schema as code (defineType, defineField, defineArrayMember, defineConfig, separe schema diff and deploy), the Studio Structure and project dashboard (defineStructure, defineDashboard), GROQ-lite queries (defineQuery, params, perspectives, cache tags), typegen, Next.js (separe/next, defineLive, separeFetch, createRevalidateHandler, VisualEditing), Astro, SvelteKit, Nuxt, React Router, Angular, static sites and other languages, images (createImageUrlBuilder, separeImageLoader, hotspot), Portable Text (toHTML), draft mode and visual editing (stega, stegaClean), live content and webhooks, website forms (defineForm, validateForm), localization and routing, SEO and GEO, and server plugins (definePlugin). Use when a repository imports separe, has a separe.config.ts, calls createClient, writes GROQ, builds or debugs a site on Separe CMS, or reviews Separe frontend, schema or plugin code.",
       "path": "skills/separe-best-practices",
-      "separeVersion": ">=0.97.0 <0.150.0",
+      "separeVersion": ">=0.97.0 <0.151.0",
       "files": [
         "SKILL.md",
         "references/angular.md",
@@ -45,7 +45,7 @@
       "name": "separe-content-modeling",
       "description": "Design or review a Separe content model the structured-content way - what content is rather than how a page looks, document types versus object types, references versus embedded objects, singletons and settings, page builders, taxonomies, field-level versus document-level localization, reuse, naming, validation rule objects and descriptions written for editors and agents. Use when the user plans a new schema, adds content types, asks whether something should be a reference or an object, models a blog, landing pages, products, real estate listings and developments, job postings, navigation, categories or translations, refactors a page-shaped schema, or reviews defineType and defineField code in separe.config.ts.",
       "path": "skills/separe-content-modeling",
-      "separeVersion": ">=0.90.0 <0.150.0",
+      "separeVersion": ">=0.90.0 <0.151.0",
       "files": [
         "SKILL.md",
         "references/data-over-presentation.md",
@@ -65,7 +65,7 @@
       "name": "separe-migration",
       "description": "Plan and run a content migration into Separe CMS from WordPress (ACF field groups with separe-server schema import-acf, posts over the WP REST API), from Sanity (dataset export archives imported as they are), from Markdown or MDX files with frontmatter, from Notion (a Markdown and CSV export, or the Notion API), and from other CMSes (Contentful, Strapi, Webflow, Drupal, HTML, CSV) - inventory, schema mapping, deterministic ids, assets, Portable Text, references, taxonomies, redirects, validation and cutover. Use when the user wants to move, import or replatform content into Separe, convert an ACF export, import a Sanity dataset or tar.gz, import Markdown files, write an import script with createClient and transactions or defineMigration, or plan redirects and cutover.",
       "path": "skills/separe-migration",
-      "separeVersion": ">=0.91.0 <0.150.0",
+      "separeVersion": ">=0.91.0 <0.151.0",
       "files": [
         "SKILL.md",
         "references/general.md",
