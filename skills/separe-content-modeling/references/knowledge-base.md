@@ -2,7 +2,7 @@
 
 A handbook, internal docs, support answers or policies are **nested pages**: a document type with the `tree` option. Every page is an ordinary document (drafts, history, references, webhooks); the type gets a built-in `parent` (a page of the same type) and a hidden `order`. The Studio shows the type as a tree, the editor shows breadcrumbs and child pages, the assistant and MCP agents search and read it.
 
-Guide: [Knowledge base](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/knowledge-base.md).
+Guide: [Knowledge base](https://github.com/separecms/separe/blob/v0.153.0/docs/guides/knowledge-base.md).
 
 ## Which model
 
@@ -38,11 +38,11 @@ export const kbPage = defineType({
 - Not with `taxonomy` or `singleton`.
 - Translate pages with localized fields (one tree) or with `i18n: "document"` (one tree per language, as in WordPress): a page's parent is a page in its own language (`tree_parent_language`), a new translation goes under the translation of its source's parent, and the Studio's **Sync structure…** (or `POST …/tree/<dataset>/<type>/sync-structure`) copies one language's structure onto the translations. `translationSync: true` makes moves in the default language follow.
 - Keep an internal knowledge base private: a **private type** (`visibility: 'private'`) next to public content, as the demo's handbook in `production`, or a **private dataset**. Access follows the reader's role, also for the assistant and agents; tokens read a private type only when their `types.read` names it.
-- To share some pages publicly (help articles from an internal base), add `perDocumentVisibility: true` to the private type: pages stay private by default and editors make pages public. A page without its own setting inherits from its parent pages, so sharing a section shares the pages below it, and images uploaded into a page become public with it. A public page under a private parent has no URL, so share the parents too ([Inheritance in page trees](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/access-control/private-content.md#inheritance-in-page-trees)).
+- To share some pages publicly (help articles from an internal base), add `perDocumentVisibility: true` to the private type: pages stay private by default and editors make pages public. A page without its own setting inherits from its parent pages, so sharing a section shares the pages below it, and images uploaded into a page become public with it. A public page under a private parent has no URL, so share the parents too ([Inheritance in page trees](https://github.com/separecms/separe/blob/v0.153.0/docs/guides/access-control/private-content.md#inheritance-in-page-trees)).
 
 ## Notion-style pages
 
-Add `editor` when the pages should read like Notion: a cover, an emoji icon, a large title, properties at the top and the body full width, with table, board, list, gallery, calendar, timeline, map, chart and record views of the type (every type's document list has those views too) ([Notion-style pages](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/notion-style-pages.md)).
+Add `editor` when the pages should read like Notion: a cover, an emoji icon, a large title, properties at the top and the body full width, with table, board, list, gallery, calendar, timeline, map, chart and record views of the type (every type's document list has those views too) ([Notion-style pages](https://github.com/separecms/separe/blob/v0.153.0/docs/guides/notion-style-pages.md)).
 
 ```ts
 export const note = defineType({
@@ -69,7 +69,7 @@ export const note = defineType({
 
 ## Connected pages
 
-Pages should link each other as data, not as pasted URLs ([Connected pages](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/notion-style-pages/connected-pages.md#connected-pages)):
+Pages should link each other as data, not as pasted URLs ([Connected pages](https://github.com/separecms/separe/blob/v0.153.0/docs/guides/notion-style-pages/connected-pages.md#connected-pages)):
 
 | Need | Model |
 |---|---|
@@ -81,7 +81,7 @@ Pages should link each other as data, not as pasted URLs ([Connected pages](http
 | "What links here" | nothing to model: every document has backlinks (`GET …/data/backlinks/<dataset>/<id>`) |
 
 - A mention stores the document id only (`{ _type: 'mention', _ref, _weak: true }`); a link to a document is the annotation `{ _type: 'link', kind: 'internal', reference }`. Both are weak references: they never block a delete.
-- In Markdown: `@[Title](doc:<id>)` and `[text](doc:<id>)`, with `#<block key>` for one block. A person: `@[Name](user:<id>)`, stored as `{ _type: 'mention', user }` (the id only) ([Mentions of people](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/notion-style-pages/connected-pages.md#mentions-of-people)).
+- In Markdown: `@[Title](doc:<id>)` and `[text](doc:<id>)`, with `#<block key>` for one block. A person: `@[Name](user:<id>)`, stored as `{ _type: 'mention', user }` (the id only) ([Mentions of people](https://github.com/separecms/separe/blob/v0.153.0/docs/guides/notion-style-pages/connected-pages.md#mentions-of-people)).
 - `inverse` needs a top-level reference field (or array of references) of a document type, not localized; its name may not clash with a field of the target.
 - Do not add a second reference field on the target to "mirror" a relation: two fields drift apart. Use `inverse`.
 
@@ -101,7 +101,7 @@ defineField({ name: 'body', type: 'array', of: [{ type: 'block' }, { type: 'sync
 
 ## Rollups and formulas
 
-Computed properties, like Notion's. Neither stores anything: the value is computed when it is read ([Rollups and formulas](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/notion-style-pages/connected-pages.md#rollups-and-formulas)).
+Computed properties, like Notion's. Neither stores anything: the value is computed when it is read ([Rollups and formulas](https://github.com/separecms/separe/blob/v0.153.0/docs/guides/notion-style-pages/connected-pages.md#rollups-and-formulas)).
 
 ```ts
 // project ← task.project (inverse: { name: 'tasks' }) gives the project a "tasks" relation to roll up.

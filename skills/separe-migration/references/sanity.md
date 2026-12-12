@@ -2,7 +2,7 @@
 
 Separe imitates Sanity, so most of a Sanity project carries over: the same document model (drafts as `drafts.<id>`), Portable Text, references, slugs, image hotspot and crop, asset ids (both name assets by the SHA-1 of the file) and a GROQ subset. The work is in the schema code (no functions), the dataset import, localization plugins and the frontend packages.
 
-Guide: [Migrating from Sanity](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/migrating/sanity.md).
+Guide: [Migrating from Sanity](https://github.com/separecms/separe/blob/v0.153.0/docs/guides/migrating/sanity.md).
 
 ## 1. Port the schema
 
@@ -25,9 +25,9 @@ Move the types into the site's `separe.config.ts`. Imports change from `sanity` 
 | `sanity-plugin-internationalized-array`, `localeString` objects | `localized: true` fields |
 | `@sanity/document-internationalization` | `i18n: 'document'` (`_lang`, `_translationOf`) |
 | Type names with `_` or `-` (blog_post) | camelCase (`blogPost`); type names must match `^[a-z][a-zA-Z0-9]{0,63}$` |
-| `structureTool({ structure })` | `structure: defineStructure((S) => …)` from `separe/structure` in the config ([Migrating from Sanity's Structure Builder](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/structure.md#migrating-from-sanitys-structure-builder)) |
+| `structureTool({ structure })` | `structure: defineStructure((S) => …)` from `separe/structure` in the config ([Migrating from Sanity's Structure Builder](https://github.com/separecms/separe/blob/v0.153.0/docs/guides/structure.md#migrating-from-sanitys-structure-builder)) |
 
-Then `npx separe schema diff` and `npx separe schema deploy`. Field types are Sanity's (`string`, `text`, `number`, `boolean`, `date`, `datetime`, `url`, `email`, `slug`, `reference`, `array`, `object`, `image`, `file`, `block`, `geopoint`) plus Separe's `range`, `color`, `country`, `time`, `link`, `embed`, `user`, `message`, `json` ([Schema reference](https://github.com/separecms/separe/blob/v0.152.0/docs/reference/schema.md)).
+Then `npx separe schema diff` and `npx separe schema deploy`. Field types are Sanity's (`string`, `text`, `number`, `boolean`, `date`, `datetime`, `url`, `email`, `slug`, `reference`, `array`, `object`, `image`, `file`, `block`, `geopoint`) plus Separe's `range`, `color`, `country`, `time`, `link`, `embed`, `user`, `message`, `json` ([Schema reference](https://github.com/separecms/separe/blob/v0.153.0/docs/reference/schema.md)).
 
 ## 2. Export and import the dataset
 
@@ -78,7 +78,7 @@ Each dataset is written atomically. After the import the server re-validates eve
 - **Document internationalization.** The plugin's `language` field and `translation.metadata` documents are not mapped. Set `_lang` from `language`, and `_translationOf` on each translation to the source document's id, from the metadata documents; then delete the metadata documents and remove the type.
 - **Releases and history.** Release versions are skipped; revision history never travels.
 
-A reshaping migration (run as a server command, [Migrations as code](https://github.com/separecms/separe/blob/v0.152.0/docs/self-hosting/backups-and-migration.md#9-migrations-as-code)):
+A reshaping migration (run as a server command, [Migrations as code](https://github.com/separecms/separe/blob/v0.153.0/docs/self-hosting/backups-and-migration.md#9-migrations-as-code)):
 
 ```js
 // migration/2026-11-i18n-arrays.js: [{ _key: 'en', value }] → { en: value }
@@ -109,7 +109,7 @@ export default defineMigration({
 | `sanity typegen generate` | `npx separe typegen` |
 | `client.patch(id).set({…}).commit()`, `client.transaction()` | the same API |
 
-GROQ-lite is a subset of GROQ: `text::query()`, `text::semanticSimilarity()`, `sanity::*`, `diff::*`, range membership (`x in 1..5`) and `path()` globs are not supported ([Differences from GROQ](https://github.com/separecms/separe/blob/v0.152.0/docs/reference/groq-lite.md#differences-from-groq)). Run each query once with `npx separe documents query '<query>'`.
+GROQ-lite is a subset of GROQ: `text::query()`, `text::semanticSimilarity()`, `sanity::*`, `diff::*`, range membership (`x in 1..5`) and `path()` globs are not supported ([Differences from GROQ](https://github.com/separecms/separe/blob/v0.153.0/docs/reference/groq-lite.md#differences-from-groq)). Run each query once with `npx separe documents query '<query>'`.
 
 The client skill `separe-best-practices` covers the frontend in detail (its framework references).
 

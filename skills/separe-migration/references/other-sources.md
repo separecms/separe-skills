@@ -2,7 +2,7 @@
 
 Separe has dedicated tooling for WordPress schemas (`separe-server schema import-acf`) and Sanity archives (`dataset import`). Every other source goes through the same script pattern: extract to disk, transform to Separe documents, import with transactions ([general](general.md), [import-scripts](import-scripts.md)). Start from the closest pattern below.
 
-Guide: [Migrating from other CMSes and spreadsheets](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/migrating/other-sources.md).
+Guide: [Migrating from other CMSes and spreadsheets](https://github.com/separecms/separe/blob/v0.153.0/docs/guides/migrating/other-sources.md).
 
 | Source | Closest pattern | Extraction |
 |---|---|---|
@@ -50,7 +50,7 @@ Writing the blocks directly is fine: Portable Text is the stored format (`{ _typ
 
 ## Spreadsheets and CSV
 
-- Taxonomies and code lists: the taxonomy CSV import ([Taxonomies: import and export](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/taxonomies.md#import-and-export-csv--json)).
+- Taxonomies and code lists: the taxonomy CSV import ([Taxonomies: import and export](https://github.com/separecms/separe/blob/v0.153.0/docs/guides/taxonomies.md#import-and-export-csv--json)).
 - Redirects: the redirect CSV import ([verification-and-cutover](verification-and-cutover.md#redirects)).
 - Other flat records (products, locations, contacts, team members): the CSV import. There is no CSV command: send the file to the route with `separe api` (the Studio's **⋯ › Import CSV…** on a type does the same):
 
@@ -59,7 +59,7 @@ Writing the blocks directly is fine: Portable Text is the stored format (`{ _typ
     | npx separe api POST '/p/{project}/v1/data/upsert/migration' --data -
   ```
 
-  The route is `POST /p/<project>/v1/data/upsert/<dataset>` with `{ type, csv, dryRun: true }` first (up to 1,000 rows per call; `content:write`). Columns map to fields by name or title (`mapping` overrides, `title.de` is one language), cells convert by field type, `references: { "company": "domain" }` finds referenced documents by a unique field, and `matchBy` (a field with `validation: { unique: true }`, or a slug) updates the document that already has the value instead of creating a duplicate, so reruns converge. The dry run lists every row's errors; a real import is one transaction and writes nothing on an error unless `skipErrors: true`. Drafts by default; `publish: true` only when the user asked ([CSV import and export](https://github.com/separecms/separe/blob/v0.152.0/docs/guides/csv.md), [HTTP: Upsert and CSV import](https://github.com/separecms/separe/blob/v0.152.0/docs/reference/http-api/documents.md#upsert-and-csv-import)).
+  The route is `POST /p/<project>/v1/data/upsert/<dataset>` with `{ type, csv, dryRun: true }` first (up to 1,000 rows per call; `content:write`). Columns map to fields by name or title (`mapping` overrides, `title.de` is one language), cells convert by field type, `references: { "company": "domain" }` finds referenced documents by a unique field, and `matchBy` (a field with `validation: { unique: true }`, or a slug) updates the document that already has the value instead of creating a duplicate, so reruns converge. The dry run lists every row's errors; a real import is one transaction and writes nothing on an error unless `skipErrors: true`. Drafts by default; `publish: true` only when the user asked ([CSV import and export](https://github.com/separecms/separe/blob/v0.153.0/docs/guides/csv.md), [HTTP: Upsert and CSV import](https://github.com/separecms/separe/blob/v0.153.0/docs/reference/http-api/documents.md#upsert-and-csv-import)).
 - The same matching without a file: `POST /p/<project>/v1/data/upsert/<dataset>` with `{ type, matchBy, documents, dryRun: true }`, from a script that has already transformed the rows, or from a file with `npx separe api POST '/p/{project}/v1/data/upsert/migration' --data @rows.json`.
 - Over MCP, the server skill `separe-content-ops` runs both imports with its upsert tool (`csv` or `documents`).
 - Rows that need real transformation (rich text, assets, several types at once) still go through a script ([import-scripts](import-scripts.md)); numbers and booleans sent as strings are normalized on write (`"42"` to `42`, `"yes"` to `true`), and a list item's title is accepted for its value.
