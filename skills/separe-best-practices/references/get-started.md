@@ -14,16 +14,16 @@ Set up a website, app or plugin repository against a Separe server: install the 
 | Credentials | Your own login (`npx separe login`) on your machine, or tokens a person creates in the Studio under **Settings › API › Tokens**. |
 | Node.js | 24 or newer for the CLI. The SDK itself runs in any JavaScript runtime. |
 
-No server yet? Setting one up is a server task (`npm create separe` in an empty folder, [Quick start](https://github.com/separecms/separe/blob/v0.154.0/docs/getting-started/quick-start.md#1-run-separe)); the website never installs `@separecms/server`. Like `sanity init`, it asks for a starter schema: `--template clean` (the default: a `siteSettings` singleton with the site name and `seo: seoSite`, the SEO plugin's site defaults) or `--template blog` (also `post`, `page`, `author` and `category`, with `seo` on posts and pages). It writes the schema to `separe.config.ts` in the server folder and, with `--project`, deploys it to the new project. There are no other templates or site kinds: model the rest in code.
+No server yet? Setting one up is a server task (`npm create separe` in an empty folder, [Quick start](https://github.com/separecms/separe/blob/v0.200.0/docs/getting-started/quick-start.md#1-run-separe)); the website never installs `@separecms/server`. Like `sanity init`, it asks for a starter schema: `--template clean` (the default: a `siteSettings` singleton with the site name and `seo: seoSite`, the SEO plugin's site defaults) or `--template blog` (also `post`, `page`, `author` and `category`, with `seo` on posts and pages). It writes the schema to `separe.config.ts` in the server folder and, with `--project`, deploys it to the new project. There are no other templates or site kinds: model the rest in code.
 
-**The demo's website.** When the user wants to see the demo project (`separe-server seed`) on a website, or Preview says the website is not running in the demo, run the command the seed printed. It sets up the Next.js example next to the server and starts it at `http://localhost:3000`:
+**The demo's website.** When the user wants to see the demo project (`separe-server demo`) on a website, or Preview says the website is not running in the demo, run the command the demo printed. It sets up the Next.js example next to the server and starts it at `http://localhost:3000`:
 
 ```bash
-npx separe example --url http://localhost:4400 --project <id> --token <admin token> --dry-run   # the plan
-npx separe example --url http://localhost:4400 --project <id> --token <admin token>
+npx separe demo website --url http://localhost:4400 --project <id> --token <admin token> --dry-run   # the plan
+npx separe demo website --url http://localhost:4400 --project <id> --token <admin token>
 ```
 
-It creates the website's tokens, so it needs a project admin token (a `separe login` is never one), or run it without `--url` where the server is installed. Without an admin, pass the tokens with `--read-token`, `--browser-token` and `--forms-token`. Errors: `example_not_demo` (not the demo project), `example_needs_admin` ([`separe example`](https://github.com/separecms/separe/blob/v0.154.0/docs/reference/cli/server.md#example)).
+It creates the website's tokens, so it needs a project admin token (a `separe login` is never one), or run it without `--url` where the server is installed. `--no-install` writes the files only. Errors: `example_not_demo` (not the demo project), `example_needs_admin` ([`separe demo website`](https://github.com/separecms/separe/blob/v0.200.0/docs/reference/cli/server.md#demo-website)).
 
 ## Install
 
@@ -31,11 +31,11 @@ It creates the website's tokens, so it needs a project admin token (a `separe lo
 npm install separe
 ```
 
-`separe` is the client: every SDK entry point and the `separe` CLI, plain JavaScript with TypeScript types and no runtime dependencies, so no framework needs `transpilePackages`. It is MIT and holds no server code; the engine (GROQ evaluation, schema validation, the type generator) is in `@separecms/server` under the AGPL ([License](https://github.com/separecms/separe/blob/v0.154.0/docs/getting-started/license.md)). In a plugin repository install it as a dev dependency (`npm install --save-dev separe`).
+`separe` is the client: every SDK entry point and the `separe` CLI, plain JavaScript with TypeScript types and no runtime dependencies, so no framework needs `transpilePackages`. It is MIT and holds no server code; the engine (GROQ evaluation, schema validation, the type generator) is in `@separecms/server` under the AGPL ([License](https://github.com/separecms/separe/blob/v0.200.0/docs/getting-started/license.md)). In a plugin repository install it as a dev dependency (`npm install --save-dev separe`).
 
-> To try an unreleased build, build the packages in a checkout of the Separe repository (`node scripts/pack.mjs`) and install the tarball: `npm install /path/to/separe/dist/separe-<version>.tgz` ([Ecosystem: npm packages](https://github.com/separecms/separe/blob/v0.154.0/docs/getting-started/ecosystem.md#npm-packages)).
+> To try an unreleased build, build the packages in a checkout of the Separe repository (`node scripts/pack.mjs`) and install the tarball: `npm install /path/to/separe/dist/separe-<version>.tgz` ([Ecosystem: npm packages](https://github.com/separecms/separe/blob/v0.200.0/docs/getting-started/ecosystem.md#npm-packages)).
 
-Pin the version to the server's minor (`"separe": "~0.21.0"` for a 0.21 server). To upgrade Separe, read the [upgrade guide](https://github.com/separecms/separe/blob/v0.154.0/docs/self-hosting/deployment.md#upgrading).
+Pin the version to the server's minor (`"separe": "~0.21.0"` for a 0.21 server). To upgrade Separe, read the [upgrade guide](https://github.com/separecms/separe/blob/v0.200.0/docs/self-hosting/deployment.md#upgrading).
 
 ## Connect the CLI
 
@@ -63,8 +63,8 @@ Which token for what (a person creates them in **Settings › API › Tokens** a
 | Live draft updates in the browser (Next.js `browserToken`) | A second **Viewer** token, draft mode only | `SEPARE_BROWSER_TOKEN` |
 | Submit website forms | Write-only token for the form types ([forms](forms.md)) | `SEPARE_FORMS_TOKEN` |
 | Change CORS origins with `npx separe cors add` | Admin (a stored login is not enough) | Only for that command, given by the person; never stored in the repository |
-| Show a draft or a release to someone without an account: `npx separe preview-links create --document <id> --label <for whom> --days 7` (also `list`, `extend <id> --days <n>`, `revoke <id>`; the `preview_links` module must be on) | **Editor** or up (`preview:share`) | The stored login, or a token given for that command. Hand the printed link over in the same answer: without `SEPARE_SECRET_KEY` on the server it is shown once ([Preview links](https://github.com/separecms/separe/blob/v0.154.0/docs/guides/preview-links.md#the-cli)) |
-| Pull or push the project's settings file with `npx separe project settings pull\|diff\|push` | Admin | Only for that command, given by the person. The file (`separe.settings.json`) holds no secret and may be committed; run `diff` and show it before `push` |
+| Show a draft or a release to someone without an account: `npx separe api POST preview-links --data '{"document": "<id>", "label": "<for whom>", "expiresInDays": 7}'` (`api GET preview-links` lists them; the `preview_links` module must be on) | **Editor** or up (`preview:share`) | The stored login, or a token given for that command. Hand the printed link over in the same answer: without `SEPARE_SECRET_KEY` on the server it is shown once ([Preview links over HTTP](https://github.com/separecms/separe/blob/v0.200.0/docs/guides/preview-links.md#preview-links-over-http)) |
+| Pull the project's settings file with `npx separe pull settings` and deploy it with `npx separe deploy --only settings` | Admin | Only for that command, given by the person. The file (`separe.settings.json`) holds no secret and may be committed; run `npx separe deploy --dry-run` and show it before the deploy |
 
 Incorrect: a token in a file the browser loads.
 
@@ -135,7 +135,7 @@ export const client = createClient({
 })
 ```
 
-When the server has project hosts (`separe doctor` shows a **Project host** line, the Studio shows it under Settings › API › API address), the client may use them like `@sanity/client`: `apiHost: 'https://api.example.com'` (the base domain) and `useProjectHostname: true` send requests to `https://<projectId>.api.example.com/v…`. Keep `SEPARE_URL` as the site address: the `separe` CLI, MCP and the Studio stay there ([Project hosts](https://github.com/separecms/separe/blob/v0.154.0/docs/self-hosting/project-hosts.md)).
+When the server has project hosts (`separe doctor` shows a **Project host** line, the Studio shows it under Settings › API › API address), the client may use them like `@sanity/client`: `apiHost: 'https://api.example.com'` (the base domain) and `useProjectHostname: true` send requests to `https://<projectId>.api.example.com/v…`. Keep `SEPARE_URL` as the site address: the `separe` CLI, MCP and the Studio stay there ([Project hosts](https://github.com/separecms/separe/blob/v0.200.0/docs/self-hosting/project-hosts.md)).
 
 Then a typed query ([typegen](typegen.md)):
 
@@ -164,18 +164,18 @@ npx separe documents publish launch --dry-run                         # publish 
 - `--json` prints the server's answer (`results` names every written id); an error prints `{ "error": { "code", "message", "hint" } }`, and the `hint` is the next step.
 - An invalid draft is saved and its problems are listed; `--strict` refuses it. `publish` refuses invalid drafts with `422 validation_failed`.
 
-Every flag: [CLI reference: documents](https://github.com/separecms/separe/blob/v0.154.0/docs/reference/cli/content.md#writing-documents), [media](https://github.com/separecms/separe/blob/v0.154.0/docs/reference/cli/content.md#media).
+Every flag: [CLI reference: documents](https://github.com/separecms/separe/blob/v0.200.0/docs/reference/cli/content.md#writing-documents), [media](https://github.com/separecms/separe/blob/v0.200.0/docs/reference/cli/content.md#media).
 
 ## Agent skills
 
 ```bash
-npx separe skills install            # the client skills into .claude/skills (--dir for other agents' folders)
-npx separe skills install --force    # overwrite local copies after an upgrade
-npx separe skills list
-npx separe skills install --plugins --url https://cms.example.com   # plus the skills of the server's plugins (SEO, GEO, …)
+npx separe agents --url https://cms.example.com   # the MCP server for the coding agents, and the client skills into .claude/skills
+npx separe agents --list                          # what it would install: the skills and the agents found
+npx separe agents skills --dir .cursor/skills     # only the skills, into another agent's folder
+npx separe agents skills --force                  # overwrite local copies after an upgrade
 ```
 
-The installed copies link to the documentation of the installed version. Content editing, translations, media and administration over MCP are server skills; `npx separe mcp configure` adds the Separe server to the user's coding agents with OAuth, without touching their other MCP servers. In the site's repository use `npx separe mcp configure --scope project`: the repository's `projectId` becomes the connection's default project, so its tools act there without a `project` argument.
+The installed copies link to the documentation of the installed version. A known server's plugin skills (SEO, GEO, …) come along. Content editing, translations, media and administration over MCP are server skills; `separe agents` adds the Separe server to the user's coding agents with OAuth, without touching their other MCP servers. In the site's repository use `npx separe agents --scope project`: the repository's `projectId` becomes the connection's default project, so its tools act there without a `project` argument.
 
 ## Common mistakes
 
@@ -183,7 +183,7 @@ The installed copies link to the documentation of the installed version. Content
 |---|---|
 | `unknown_flag` or `Unknown command` | Every command checks its flags and names the closest one (`Did you mean --keep-last?`). Run `npx separe <command> --help`; never keep a misspelt flag in a script. |
 | `confirmation_required` (exit 1) | A server command that deletes or overwrites data (`npx separe-server dataset import --conflict overwrite`, `backup restore`, `upgrade`) needs `--yes` without a terminal. Show the user its `--dry-run` first; add `--yes` only after they agreed. |
-| `server_only` from the CLI | The command runs on the server (`init`, `backup`, `dataset`, `migration`, `i18n extract`, …): `npx separe-server <command>` where `@separecms/server` is installed, or ask the person who runs the server. |
+| `server_only` from the CLI | The command runs on the server (`init`, `instance`, `tokens`, `migration run`, `backup server`, …): `npx separe-server <command>` where `@separecms/server` is installed, or ask the person who runs the server. |
 | `401` or `403` from `schema deploy` | The token lacks `schema:write` (Developer role), or the variable named in `api.tokenEnv` is empty. `npx separe whoami` shows which credential the CLI uses. |
 | `doctor` warns about versions | `npm install separe@<server minor>`. |
 | The CLI ignores `.env.local` in a script | The shell expanded `$SEPARE_PROJECT_ID` before the CLI loaded the file. Let the CLI read the variables; do not pass them as flags in `package.json` scripts. |

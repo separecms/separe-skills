@@ -2,14 +2,14 @@
 
 Shared principles for every source. Read this first, then the reference for the source system.
 
-Guide: [Migrating to Separe](https://github.com/separecms/separe/blob/v0.154.0/docs/guides/migrating/README.md).
+Guide: [Migrating to Separe](https://github.com/separecms/separe/blob/v0.200.0/docs/guides/migrating/README.md).
 
 ## The workflow
 
 | Step | Output | Tooling |
 |---|---|---|
 | 1. Inventory | source types, counts, languages, statuses, assets, relations | the source's API or export, a small counting script |
-| 2. Model | `defineType` code in `separe.config.ts`, deployed | `npx -p @separecms/server separe-server schema import-acf` (WordPress), hand-written types, `npx separe schema diff` / `deploy` |
+| 2. Model | `defineType` code in `separe.config.ts`, deployed | `npx -p @separecms/server separe-server migration import-acf` (WordPress), hand-written types, `npx separe schema diff` / `deploy` |
 | 3. Extract | a raw snapshot on disk (`migration/raw/…`) | source API or database, source files, `sanity datasets export` |
 | 4. Transform | Separe documents as NDJSON or JSON (`migration/out/…`) | a script in the repository |
 | 5. Import | documents and assets in the target dataset | `client.transaction()`, the mutate API, `npx separe-server dataset import` |

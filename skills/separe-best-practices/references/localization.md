@@ -4,7 +4,7 @@ The website side of localization: reading translated content, letting the CMS ow
 
 **Jump to:** [Know the model](#know-the-model) · [Query per language](#query-per-language) · [CMS-owned URLs](#cms-owned-urls) · [Next.js routing](#nextjs-routing) · [Other frameworks](#other-frameworks) · [hreflang and sitemaps](#hreflang-and-sitemaps) · [UI strings](#ui-strings-the-dictionary) · [Several sites](#several-sites) · [Common mistakes](#common-mistakes)
 
-Docs: [Localization](https://github.com/separecms/separe/blob/v0.154.0/docs/guides/localization.md), [URLs and routing](https://github.com/separecms/separe/blob/v0.154.0/docs/guides/urls-and-routing.md), [Multisite](https://github.com/separecms/separe/blob/v0.154.0/docs/guides/multisite.md).
+Docs: [Localization](https://github.com/separecms/separe/blob/v0.200.0/docs/guides/localization.md), [URLs and routing](https://github.com/separecms/separe/blob/v0.200.0/docs/guides/urls-and-routing.md), [Multisite](https://github.com/separecms/separe/blob/v0.200.0/docs/guides/multisite.md).
 
 ## Know the model
 
@@ -13,7 +13,7 @@ Docs: [Localization](https://github.com/separecms/separe/blob/v0.154.0/docs/guid
 | Field-level | `localized: true` on fields | `{ "en": "Hello", "de": "Hallo" }` in one document | `separe::locale(title, $lang)` (follows the fallback chain) |
 | Document-level | `i18n: 'document'` on the type | One document per language with `_lang`, linked by `_translationOf` to the source | `_lang == $lang`, `separe::translation(id, $lang)`, `separe::translations(_id)` |
 
-Languages, the default and the fallback chains are project settings (**Settings › Languages & URLs**); pull them with `npx separe routes pull --out separe.routing.json`.
+Languages, the default and the fallback chains are project settings (**Settings › Languages & URLs**); pull them with `npx separe pull routes --out separe.routing.json`.
 
 ## Query per language
 
@@ -59,7 +59,7 @@ Never build URLs by hand: permalink patterns, translated path bases and redirect
 
 ## Next.js routing
 
-`separe/next` covers `app/[lang]/[[...path]]` ([URLs and routing: Next.js](https://github.com/separecms/separe/blob/v0.154.0/docs/guides/urls-and-routing.md#9-nextjs)):
+`separe/next` covers `app/[lang]/[[...path]]` ([URLs and routing: Next.js](https://github.com/separecms/separe/blob/v0.200.0/docs/guides/urls-and-routing.md#9-nextjs)):
 
 ```ts
 // proxy.ts (Next 16; middleware.ts on Next 15)
@@ -82,7 +82,7 @@ export async function generateMetadata({ params }) {
 }
 ```
 
-- The proxy reads the **static** snapshot and never calls the CMS: refresh it with `npx separe routes pull --out separe.routing.json` (or in the build) after changing languages, domains, `pathnames` or redirects. Permalink patterns need no new snapshot.
+- The proxy reads the **static** snapshot and never calls the CMS: refresh it with `npx separe pull routes --out separe.routing.json` (or in the build) after changing languages, domains, `pathnames` or redirects. Permalink patterns need no new snapshot.
 - `resolveRoute` calls `notFound()` and `permanentRedirect()` itself, uses the drafts perspective in draft mode, and passes `$id`, `$lang`, `$contentLang` (differs on fallback pages) and `$site` to your query.
 - `htmlLang(route)` gives `{ lang, dir }` for `<html>`; `localePath(routing, lang, '/contact')` links to app routes in any language; the language switcher is `route.switcher` rendered by you (untranslated entries have `available: false`).
 
@@ -102,18 +102,23 @@ Menu labels, buttons and "{count} items" live in the project's dictionary, not i
 |---|---|
 | Next.js | `const { t } = await getDictionary(lang)` (from `defineLive`) |
 | Any JavaScript | `createTranslator(await client.dictionary(lang).then((d) => d.messages))`, or `formatMessage` from `separe` |
-| Other languages | `GET` the dictionary over HTTP ([HTTP API](https://github.com/separecms/separe/blob/v0.154.0/docs/reference/http-api.md)) |
+| Other languages | `GET` the dictionary over HTTP ([HTTP API](https://github.com/separecms/separe/blob/v0.200.0/docs/reference/http-api.md)) |
 
 Write new strings with a key, params and a fallback: `t('cart.items', { count }, '{count} items')`. Register missing keys without editing the CMS by hand:
 
-- **In development**: `createMissingKeyReporter({ enabled, client, token })` (from `separe/next` for Next.js, or from `separe`), with a token that holds only `dictionary:register` (`SEPARE_DICTIONARY_TOKEN`). Never in production settings ([Auto-register strings](https://github.com/separecms/separe/blob/v0.154.0/docs/guides/localization.md#auto-register-strings-from-your-frontend)).
-- **Over the code**: the server CLI scans `t('key', params, 'Fallback')` calls: `npx -p @separecms/server separe-server i18n extract src --dry-run`, then without `--dry-run`. It also lists unused keys (never delete them without asking).
+- **In development**: `createMissingKeyReporter({ enabled, client, token })` (from `separe/next` for Next.js, or from `separe`), with a token that holds only `dictionary:register` (`SEPARE_DICTIONARY_TOKEN`). Never in production settings ([Auto-register strings](https://github.com/separecms/separe/blob/v0.200.0/docs/guides/localization.md#auto-register-strings-from-your-frontend)).
+- **Over the code**: `separe deploy` scans `t('key', params, 'Fallback')` calls when `separe.config.ts` has `i18n: { extract: { paths: ['src'] } }` (also `functions`, `ext`, `lang` and `unused: true`). It registers new keys and lists the keys the code does not use (never delete them without asking):
+
+  ```bash
+  npx separe deploy --only dictionary --dry-run   # the new and the unused keys
+  npx separe deploy --only dictionary
+  ```
 
 New keys appear in the Studio under **Translations › Dictionary › New** for editors to translate.
 
 ## Several sites
 
-One project can serve several sites (**Settings › Websites**): documents carry `_sites`, so filter with `$site in _sites` and map the request host to a site id. Per-site languages and URLs come with the routing snapshot ([Multisite](https://github.com/separecms/separe/blob/v0.154.0/docs/guides/multisite.md)).
+One project can serve several sites (**Settings › Websites**): documents carry `_sites`, so filter with `$site in _sites` and map the request host to a site id. Per-site languages and URLs come with the routing snapshot ([Multisite](https://github.com/separecms/separe/blob/v0.200.0/docs/guides/multisite.md)).
 
 ## Common mistakes
 
