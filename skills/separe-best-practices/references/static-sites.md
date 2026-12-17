@@ -1,6 +1,6 @@
 # Static sites and plain JavaScript with Separe
 
-A static site reads Separe once, at build time, and publishes plain files; on publish, a webhook to the host's deploy hook starts a new build. Separe has no generator plugins (Eleventy, Hugo, Jekyll): use the `separe` client in a data file or a small pre-build script. In the browser without a build step, query the HTTP API of a public dataset directly. Long-form guide, with a complete plain HTML page: [Static sites and plain JavaScript](https://github.com/separecms/separe/blob/v0.203.0/docs/guides/frameworks/static-sites.md#plain-javascript-in-the-browser).
+A static site reads Separe once, at build time, and publishes plain files; on publish, a webhook to the host's deploy hook starts a new build. Separe has no generator plugins (Eleventy, Hugo, Jekyll): use the `separe` client in a data file or a small pre-build script. In the browser without a build step, query the HTTP API of a public dataset directly. Long-form guide, with a complete plain HTML page: [Static sites and plain JavaScript](https://github.com/separecms/separe/blob/v0.204.0/docs/guides/frameworks/static-sites.md#plain-javascript-in-the-browser).
 
 Jump to:
 
@@ -100,7 +100,7 @@ Keep the generated folder in `.gitignore`, so content only comes from Separe. Wi
 
 ## Rebuild on publish
 
-A person creates a webhook in the Studio (**Settings › API › Webhooks › New webhook**) and picks the host under **Send to** (Vercel, Netlify, Cloudflare Pages or GitHub Actions). With the user's admin token, the same over HTTP:
+A person creates a webhook in the Studio (**Settings › API › Webhooks › New webhook**) and picks the host under **Send to** (Vercel, Netlify, Cloudflare Pages or GitHub Actions). Over HTTP with an API token, the same call waits for a person's approval (`202` with the held request) and runs once someone approves it in Tasks:
 
 ```bash
 curl -X POST "$SEPARE_URL/v1/projects/$SEPARE_PROJECT/hooks" -H "Authorization: Bearer $ADMIN_TOKEN" -H 'Content-Type: application/json' \
@@ -112,7 +112,7 @@ The preset picks the events `published`, `unpublished` and `deleted` and waits 3
 - The deploy hook URL is the secret, so no signature is checked there. Treat it like a token.
 - A filter such as `_type in ["post", "page"]` skips rebuilds for content the site does not show.
 - Scheduled releases fire the webhook like a manual publish. Time-dependent content still needs a scheduled build.
-- GitHub Actions (`preset: "github-dispatch"` with `repo` and `token`) and the wait: [Webhooks: deploy hooks](https://github.com/separecms/separe/blob/v0.203.0/docs/guides/webhooks.md#rebuild-the-website-deploy-hooks).
+- GitHub Actions (`preset: "github-dispatch"` with `repo` and `token`) and the wait: [Webhooks: deploy hooks](https://github.com/separecms/separe/blob/v0.204.0/docs/guides/webhooks.md#rebuild-the-website-deploy-hooks).
 
 ## Drafts
 
