@@ -2,7 +2,7 @@
 
 Shared principles for every source. Read this first, then the reference for the source system.
 
-Guide: [Migrating to Separe](https://github.com/separecms/separe/blob/v0.210.0/docs/guides/migrating/README.md).
+Guide: [Migrating to Separe](https://github.com/separecms/separe/blob/v0.211.0/docs/guides/migrating/README.md).
 
 ## The workflow
 
