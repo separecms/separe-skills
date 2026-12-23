@@ -1,6 +1,6 @@
 {
   "name": "separe",
-  "version": "0.250.0",
+  "version": "0.251.0",
   "description": "Separe plugin: agent skills, slash commands and the MCP server of your Separe instance (the self-hosted content platform and headless CMS that works like Sanity).",
   "author": {
     "name": "Jan Horecny",
