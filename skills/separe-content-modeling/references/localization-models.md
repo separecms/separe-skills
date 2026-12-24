@@ -2,7 +2,7 @@
 
 Separe supports two translation models, chosen **per document type**, and a project can mix them. Choose before content exists: switching a type later means moving content.
 
-Guide: [Localization](https://github.com/separecms/separe/blob/v0.251.0/docs/guides/localization.md). Keys: [Schema reference: localization](https://github.com/separecms/separe/blob/v0.251.0/docs/reference/schema/fields.md#localization).
+Guide: [Localization](https://github.com/separecms/separe/blob/v0.300.0/docs/guides/localization.md). Keys: [Schema reference: localization](https://github.com/separecms/separe/blob/v0.300.0/docs/reference/schema/fields.md#localization).
 
 ## The two models
 
@@ -26,7 +26,7 @@ Guide: [Localization](https://github.com/separecms/separe/blob/v0.251.0/docs/gui
 | Is it a singleton (settings, home page)? | field-level (singletons cannot use document-level i18n) |
 | Is it a per-site singleton? | field-level |
 | Is it a taxonomy term? | built in: term titles and descriptions are localized fields |
-| Do markets need different content, not just translations? | document-level, or separate documents per site ([Multisite](https://github.com/separecms/separe/blob/v0.251.0/docs/guides/multisite.md)) |
+| Do markets need different content, not just translations? | document-level, or separate documents per site ([Multisite](https://github.com/separecms/separe/blob/v0.300.0/docs/guides/multisite.md)) |
 
 ## Field-level
 
@@ -79,7 +79,7 @@ Defaults: `translate` for text-like fields (`string`, `text`, `slug`, Portable T
 
 ## Sites
 
-One project can feed several websites: `siteScoped: true` gives documents a `_sites` list, and `singleton: 'perSite'` gives one settings document per site. A site can serve a subset of the project's locales. Model "different content per market" with sites, "the same content in another language" with localization.
+One project can feed several websites: `siteScoped: true` gives documents a `_sites` list, and `singleton: 'perSite'` gives one settings document per site. A site can serve a subset of the project's locales. Decide `siteScoped` before the second website: documents of other types appear on every website, and a type that gets it later has documents on no website until they are given to one (`PUT …/sites` with `assign`, [Add a second website](https://github.com/separecms/separe/blob/v0.300.0/docs/guides/multisite.md#add-a-second-website)). Model "different content per market" with sites, "the same content in another language" with localization.
 
 ## Common mistakes
 
