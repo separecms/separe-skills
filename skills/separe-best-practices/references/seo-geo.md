@@ -4,7 +4,7 @@ Two built-in plugins, on by default in every project, do the CMS side: **SEO** (
 
 **Jump to:** [Model](#model) · [What the CMS serves](#what-the-cms-serves) · [Next.js: metadata, robots, sitemap](#nextjs-metadata-robots-sitemap) · [Next.js: llms.txt and Markdown pages](#nextjs-llmstxt-and-markdown-pages) · [Other frameworks](#other-frameworks) · [Rules](#rules) · [Checklist](#checklist)
 
-Docs: [SEO](https://github.com/separecms/separe/blob/v0.300.0/docs/guides/seo.md), [AI visibility (GEO)](https://github.com/separecms/separe/blob/v0.300.0/docs/guides/geo.md), [URLs and routing: sitemaps and hreflang](https://github.com/separecms/separe/blob/v0.300.0/docs/guides/urls-and-routing.md#8-sitemaps-and-hreflang).
+Docs: [SEO](https://github.com/separecms/separe/blob/v0.301.0/docs/guides/seo.md), [AI visibility (GEO)](https://github.com/separecms/separe/blob/v0.301.0/docs/guides/geo.md), [URLs and routing: sitemaps and hreflang](https://github.com/separecms/separe/blob/v0.301.0/docs/guides/urls-and-routing.md#8-sitemaps-and-hreflang).
 
 ## Model
 
@@ -36,10 +36,10 @@ defineType({
 ```
 
 - `seo`, `seoSite` (and `geoFaq`, `geoHowTo`, `geoEntity`) are plugin types: reference them by name; they are never pulled into your schema file. A project with its own `seo` object type keeps it (yours wins).
-- Empty `seo` fields fall back to the document, the per-type defaults and the site defaults in `seoSite` (site name, title template, description, share image, X handle), so editors fill only what they change. The share image comes from `seo.ogImage`, then the generated card of Share images when it is on for the type (`options.og` on the type; [Share images](https://github.com/separecms/separe/blob/v0.300.0/docs/guides/share-images.md)), then the type's featured image (`featuredImage: true` or `featuredImage: 'mainImage'` on the type), then an image named `mainImage`, `image`, `cover` or `heroImage`. App routes without a document (`/contact`, `/search`) get their title, description and noindex from `seoSite.pages[]`. The homepage title is the front page's meta title, else "site name – tagline"; the site description is a fallback only on the homepage and in social cards.
+- Empty `seo` fields fall back to the document, the per-type defaults and the site defaults in `seoSite` (site name, title template, description, share image, X handle), so editors fill only what they change. The share image comes from `seo.ogImage`, then the generated card of Share images when it is on for the type (`options.og` on the type; [Share images](https://github.com/separecms/separe/blob/v0.301.0/docs/guides/share-images.md)), then the type's featured image (`featuredImage: true` or `featuredImage: 'mainImage'` on the type), then an image named `mainImage`, `image`, `cover` or `heroImage`. App routes without a document (`/contact`, `/search`) get their title, description and noindex from `seoSite.pages[]`. The homepage title is the front page's meta title, else "site name – tagline"; the site description is a fallback only on the homepage and in social cards.
 - The type needs a permalink (**Settings › Languages & URLs**) so its pages have URLs.
-- Which types get SEO (and share images) is one list each: public types with a URL by default, never private types. Decide in code with `options.seo` on the type (`false`, `true` or `{ sitemap: false | { priority, changefreq } }`; `options.og` for cards); an admin switches the others in **Settings › Modules & plugins › SEO › Configure › Content types**. To keep SEO but leave a type out of the sitemap: turn off **In the sitemap** under the type's **Options** in **Settings › Languages & URLs** (`permalinks.<type>.sitemap: { include: false }` in the project's `i18n` settings). The plugin options are `appliesTo` and, for cards, `cardTypes`: `{ on, off }`. For a type SEO does not apply to, the `meta` endpoint still answers its public pages with `applies: false` ([Which types get SEO](https://github.com/separecms/separe/blob/v0.300.0/docs/guides/seo.md#which-types-get-seo)).
-- Site name, title template, description and share image are content (Site settings › SEO, translated per language). Verification codes, sitemap rules and the AI crawler policy are plugin settings, per project: **Settings › Modules & plugins › SEO › Configure**, set by an admin (a server's defaults go in the plugin's `separe.config.*` entry). In the Studio, **SEO** is one sidebar entry with the tabs Audit, Search insights, AI visibility and Share images; llms.txt and the look and templates of the share cards are edited in their tabs. A card that shows a field, such as a price, needs no code: an admin makes a template of blocks in **SEO › Share images** ([Share images](https://github.com/separecms/separe/blob/v0.300.0/docs/guides/share-images.md#make-a-template-in-the-studio)).
+- Which types get SEO (and share images) is one list each: public types with a URL by default, never private types. Decide in code with `options.seo` on the type (`false`, `true` or `{ sitemap: false | { priority, changefreq } }`; `options.og` for cards); an admin switches the others in **Settings › Modules & plugins › SEO › Configure › Content types**. To keep SEO but leave a type out of the sitemap: turn off **In the sitemap** under the type's **Options** in **Settings › Languages & URLs** (`permalinks.<type>.sitemap: { include: false }` in the project's `i18n` settings). The plugin options are `appliesTo` and, for cards, `cardTypes`: `{ on, off }`. For a type SEO does not apply to, the `meta` endpoint still answers its public pages with `applies: false` ([Which types get SEO](https://github.com/separecms/separe/blob/v0.301.0/docs/guides/seo.md#which-types-get-seo)).
+- Site name, title template, description and share image are content (Site settings › SEO, translated per language). Verification codes, sitemap rules and the AI crawler policy are plugin settings, per project: **Settings › Modules & plugins › SEO › Configure**, set by an admin (a server's defaults go in the plugin's `separe.config.*` entry). In the Studio, **SEO** is one sidebar entry with the tabs Audit, Search insights, AI visibility and Share images; llms.txt and the look and templates of the share cards are edited in their tabs. A card that shows a field, such as a price, needs no code: an admin makes a template of blocks in **SEO › Share images** ([Share images](https://github.com/separecms/separe/blob/v0.301.0/docs/guides/share-images.md#make-a-template-in-the-studio)).
 
 ## What the CMS serves
 
@@ -80,7 +80,7 @@ Published content of public datasets is public; drafts and private datasets need
 
 ## Next.js: metadata, robots, sitemap
 
-`separe/next/seo` ([Metadata and Next.js](https://github.com/separecms/separe/blob/v0.300.0/docs/guides/seo/nextjs.md#metadata-and-nextjs)):
+`separe/next/seo` ([Metadata and Next.js](https://github.com/separecms/separe/blob/v0.301.0/docs/guides/seo/nextjs.md#metadata-and-nextjs)):
 
 ```ts
 // lib/seo.ts
@@ -114,7 +114,7 @@ JSON-LD: `<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: 
 
 ## Next.js: llms.txt and Markdown pages
 
-The same helper has the route handlers ([Next.js setup](https://github.com/separecms/separe/blob/v0.300.0/docs/guides/geo.md#nextjs-setup)):
+The same helper has the route handlers ([Next.js setup](https://github.com/separecms/separe/blob/v0.301.0/docs/guides/geo.md#nextjs-setup)):
 
 ```ts
 // lib/seo.ts: one deployment for several sites picks the site per request, e.g. with
@@ -135,18 +135,22 @@ export const GET = seo.markdown
 ```
 
 ```ts
-// proxy.ts: call markdownRewrite first, then fall through to createSepareProxy if you use it; a matcher that skips
+// proxy.ts: your own access checks, then the Markdown, then fall through to createSepareProxy if you use it; a matcher that skips
 // files with an extension must let .md through: '/((?!_next/|api/|.*\\.(?!md$)[a-zA-Z0-9]+$).*)'
 import { NextResponse, type NextRequest } from 'next/server'
 import { markdownRewrite } from 'separe/next/seo'
 import { seo } from '@/lib/seo'
-export function proxy(request: NextRequest) {
-  const md = markdownRewrite(request)      // /blog/hello.md or Accept: text/markdown
-  if (md) return NextResponse.rewrite(md)
+export async function proxy(request: NextRequest) {
+  const twin = markdownRewrite(request)                // /blog/hello.md
+  if (twin) return NextResponse.rewrite(twin)
+  const md = await seo.negotiateMarkdown(request)      // Accept: text/markdown; null: carry on with the HTML
+  if (md) return md
   seo.reportHit(request)                   // optional: counts AI crawler visits
   return NextResponse.next()
 }
 ```
+
+Markdown pages and llms.txt hold only what an anonymous visitor may read, whatever the website's token reads; a public rich text field is in them even when the templates never show it: make it private or set the option `markdownFields` ([What Markdown never shows](https://github.com/separecms/separe/blob/v0.301.0/docs/guides/geo.md#what-markdown-never-shows)).
 
 `seo.robots()` includes the rules for AI crawlers. `jsonLdScript(data)` from `separe/next/seo` escapes your own structured data for a script tag.
 
@@ -154,7 +158,7 @@ export function proxy(request: NextRequest) {
 
 There is no SEO helper outside Next.js. Fetch the endpoints above in a server route or the page's loader:
 
-- AI disclosure: query `_ai` with the document and show `aiDisclosure(doc._ai)?.text` from `separe/ai-disclosure` under the title (a label for text an AI agent wrote or changed, with the review date). The SEO plugin's JSON-LD already carries `digitalSourceType` for such documents ([AI disclosure](https://github.com/separecms/separe/blob/v0.300.0/docs/guides/ai-disclosure.md#show-the-disclosure-on-the-website)).
+- AI disclosure: query `_ai` with the document and show `aiDisclosure(doc._ai)?.text` from `separe/ai-disclosure` under the title (a label for text an AI agent wrote or changed, with the review date). The SEO plugin's JSON-LD already carries `digitalSourceType` for such documents ([AI disclosure](https://github.com/separecms/separe/blob/v0.301.0/docs/guides/ai-disclosure.md#show-the-disclosure-on-the-website)).
 - `<head>`: render the `meta` response (title, description, canonical, robots, `alternates.languages`, `openGraph`, `twitter`); escape JSON-LD before putting it in a script tag.
 - `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/<page>.md`: proxy the endpoints; send `Authorization: Bearer <read token>` for a private dataset and the visitor's user agent as `x-geo-user-agent` if AI crawler hits should be counted.
 
